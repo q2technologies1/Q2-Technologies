@@ -7,6 +7,8 @@ such as `/about`, `/services`, and `/contact`. Service and project detail pages
 use `/service-details?service=...` and `/project-details?project=...`. Legacy
 `/page-*.html` paths are normalized to their clean equivalents, and unknown
 paths display the 404 page.
+Internal links navigate without a full document reload while keeping the URL
+and browser history in sync.
 
 ## Run locally
 

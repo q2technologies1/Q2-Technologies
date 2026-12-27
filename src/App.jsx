@@ -1,17 +1,16 @@
 import { useEffect, useState } from 'react';
 import './App.css';
+import { cleanPathname, navigateTo } from './navigation.js';
 import { updatePageMetadata } from './seoMetadata.js';
 
 const legacyPages = import.meta.glob('./legacy/*.jsx');
 
-function cleanPathname(pathname) {
-  const cleanedPathname = pathname.replace(/\.html?$/i, '').replace(/\/+$/, '');
-  const normalizedPathname = cleanedPathname === '/index' || !cleanedPathname ? '/' : cleanedPathname;
-  const segments = normalizedPathname.split('/').filter(Boolean);
-  const canonicalPathname = segments.length === 1 && segments[0].startsWith('page-')
-    ? `/${segments[0].slice('page-'.length)}`
-    : normalizedPathname;
-  return canonicalPathname;
+function getCurrentRoute() {
+  return {
+    pathname: cleanPathname(window.location.pathname),
+    search: window.location.search,
+    hash: window.location.hash,
+  };
 }
 
 function getPageLoader(pathname) {
@@ -52,22 +51,74 @@ function orderedScripts(pageScripts) {
 }
 
 export default function App() {
+  const [route, setRoute] = useState(getCurrentRoute);
   const [page, setPage] = useState(null);
   const [pageLoadError, setPageLoadError] = useState('');
   const [scriptError, setScriptError] = useState('');
+  const routeKey = `${route.pathname}${route.search}`;
+
+  useEffect(() => {
+    function syncRoute() {
+      const nextRoute = getCurrentRoute();
+      if (nextRoute.pathname !== window.location.pathname) {
+        window.history.replaceState(
+          null,
+          '',
+          `${nextRoute.pathname}${nextRoute.search}${nextRoute.hash}`,
+        );
+      }
+      setRoute((currentRoute) => (
+        currentRoute.pathname === nextRoute.pathname
+          && currentRoute.search === nextRoute.search
+          && currentRoute.hash === nextRoute.hash
+          ? currentRoute
+          : nextRoute
+      ));
+    }
+
+    function handleLinkClick(event) {
+      if (event.defaultPrevented
+        || event.button !== 0
+        || event.metaKey
+        || event.ctrlKey
+        || event.shiftKey
+        || event.altKey) return;
+
+      const target = event.target instanceof Element ? event.target : null;
+      const anchor = target?.closest('a[href]');
+      if (!anchor
+        || (anchor.target && anchor.target !== '_self')
+        || anchor.hasAttribute('download')
+        || anchor.relList.contains('external')) return;
+
+      const url = new URL(anchor.href, window.location.href);
+      if ((url.protocol !== 'http:' && url.protocol !== 'https:')
+        || url.origin !== window.location.origin
+        || (/\.[^/]+$/.test(url.pathname) && !/\.html?$/i.test(url.pathname))) return;
+
+      const samePathAndSearch = cleanPathname(url.pathname) === route.pathname
+        && url.search === route.search;
+      if (samePathAndSearch && url.hash !== window.location.hash) return;
+
+      event.preventDefault();
+      navigateTo(url.href);
+    }
+
+    window.addEventListener('popstate', syncRoute);
+    document.addEventListener('click', handleLinkClick);
+    syncRoute();
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      document.removeEventListener('click', handleLinkClick);
+    };
+  }, [route.pathname, route.search]);
 
   useEffect(() => {
     let active = true;
-    const pathname = cleanPathname(window.location.pathname);
-    if (pathname !== window.location.pathname) {
-      window.history.replaceState(
-        null,
-        '',
-        `${pathname}${window.location.search}${window.location.hash}`,
-      );
-    }
-    const loadPage = getPageLoader(pathname);
+    setPageLoadError('');
+    setScriptError('');
 
+    const loadPage = getPageLoader(route.pathname);
     if (!loadPage) {
       setPageLoadError(`No page component is available for ${window.location.pathname}`);
       return () => {
@@ -77,7 +128,7 @@ export default function App() {
 
     loadPage()
       .then((pageModule) => {
-        if (active) setPage(pageModule);
+        if (active) setPage({ module: pageModule, routeKey });
       })
       .catch((error) => {
         if (active) setPageLoadError(`Unable to load page: ${error.message}`);
@@ -86,17 +137,18 @@ export default function App() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [routeKey]);
 
   useEffect(() => {
-    if (!page) return undefined;
-    updatePageMetadata(window.location.pathname, window.location.search, page);
-    document.documentElement.dir = page.pageDirection || 'ltr';
-    document.documentElement.className = page.htmlClassName || '';
-    document.body.className = page.bodyClassName || '';
+    if (!page || page.routeKey !== routeKey) return undefined;
+    const pageModule = page.module;
+    updatePageMetadata(route.pathname, route.search, pageModule);
+    document.documentElement.dir = pageModule.pageDirection || 'ltr';
+    document.documentElement.className = pageModule.htmlClassName || '';
+    document.body.className = pageModule.bodyClassName || '';
     setScriptError('');
 
-    const stylesheetElements = page.pageStylesheets
+    const stylesheetElements = pageModule.pageStylesheets
       .filter((href) => !href.includes('bootstrap.min.css')
         && !href.includes('slick.css')
         && !href.includes('slick-theme.css')
@@ -112,7 +164,7 @@ export default function App() {
 
     let active = true;
     async function initializePageScripts() {
-      const scripts = orderedScripts(page.pageScripts);
+      const scripts = orderedScripts(pageModule.pageScripts);
       const externalScripts = scripts.filter((script) => script.src);
       const inlineScripts = scripts.filter((script) => !script.src);
       const results = await Promise.allSettled(
@@ -135,20 +187,27 @@ export default function App() {
       if (failures.length) setScriptError(failures.join('; '));
     }
     initializePageScripts();
+    const scrollFrame = route.hash
+      ? window.requestAnimationFrame(() => {
+        const id = decodeURIComponent(route.hash.slice(1));
+        document.getElementById(id)?.scrollIntoView();
+      })
+      : null;
 
     return () => {
       active = false;
+      if (scrollFrame !== null) window.cancelAnimationFrame(scrollFrame);
       stylesheetElements.forEach((element) => element.remove());
       document.querySelectorAll('[data-legacy-page-script]').forEach((element) => element.remove());
     };
-  }, [page]);
+  }, [page, routeKey]);
 
   if (pageLoadError) {
     return <main className="legacy-load-error" role="alert">{pageLoadError}</main>;
   }
   if (!page) return null;
 
-  const PageComponent = page.default;
+  const PageComponent = page.module.default;
   return (
     <>
       {scriptError && (

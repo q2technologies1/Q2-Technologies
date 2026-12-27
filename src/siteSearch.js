@@ -1,5 +1,6 @@
 import { projects } from "./projects.js";
 import { services } from "./services.js";
+import { navigateTo } from "./navigation.js";
 
 const searchablePages = [
   { title: "Home", href: "/", keywords: "homepage main Q2 Technologies" },
@@ -75,5 +76,5 @@ export function handleSearchSubmit(event) {
   event.preventDefault();
   const query = new FormData(event.currentTarget).get("search-field");
   const destination = typeof query === "string" ? resolveSearchPath(query) : "/404";
-  window.location.assign(destination);
+  navigateTo(destination);
 }
