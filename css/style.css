@@ -33,7 +33,6 @@ License: copyright commercial
 **********************************************/
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@200;300;400;500;600;700;800&family=Syne:wght@400;500;600;700&display=swap");
 @import url("animate.css");
-@import url("owl.css");
 @import url("jquery.fancybox.min.css");
 @import url("linear.css");
 @import url("fontawesome.css");
@@ -845,50 +844,6 @@ Scroll To Top style
     box-shadow: 0 0 0 0 rgba(233, 35, 47, 0);
   }
 }
-/*======================
-    Carousel Navs
-======================*/
-.default-navs .owl-nav {
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-      -ms-flex-align: center;
-          align-items: center;
-}
-.default-navs .owl-next,
-.default-navs .owl-prev {
-  display: block;
-  width: 60px;
-  height: 60px;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 58px;
-  color: var(--theme-color-dark);
-  background: #fff;
-  border: 1px solid #E3E3E3;
-  text-align: center;
-  -webkit-transition: all 500ms ease;
-  transition: all 500ms ease;
-  border-radius: 50%;
-  margin-left: 20px;
-}
-.default-navs .owl-next:hover,
-.default-navs .owl-prev:hover {
-  border-color: var(--theme-color1);
-}
-.default-navs .owl-prev {
-  margin-left: 0;
-}
-
-.disable-navs .owl-nav {
-  display: none;
-}
-
-.disable-dots .owl-dots {
-  display: none;
-}
-
 /*==========================
 	Default Tabs
 ===========================*/
@@ -13290,40 +13245,6 @@ main footer
   align-items: center;
   font-size: 14px;
   color: #ffc737;
-}
-
-.products-carousel .owl-nav {
-  display: none;
-}
-
-.products-carousel .owl-dots {
-  position: absolute;
-  right: 0;
-  top: -80px;
-  display: -webkit-box;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-  z-index: 8;
-}
-
-.products-carousel .owl-dot {
-  position: relative;
-  height: 7px;
-  width: 7px;
-  display: block;
-  background: #879d91;
-  margin-right: 5px;
-  border-radius: 5px;
-  display: block;
-  -webkit-transition: all 300ms ease;
-  transition: all 300ms ease;
-}
-
-.products-carousel .owl-dot.active {
-  background: var(--theme-color3);
 }
 
 /***

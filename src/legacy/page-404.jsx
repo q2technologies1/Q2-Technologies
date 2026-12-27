@@ -26,9 +26,6 @@ export const pageScripts = [
     "src": "js/jquery.fancybox.js"
   },
   {
-    "src": "js/jquery-ui.js"
-  },
-  {
     "src": "js/wow.js"
   },
   {

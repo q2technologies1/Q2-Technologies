@@ -1,6 +1,5 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
-import TeamMemberCards from "../components/TeamMemberCards.jsx";
 
 export const pageTitle = "Q2 Technologies | About";
 export const pageDirection = "ltr";
@@ -536,32 +535,6 @@ export default function PagePageAbout() {
           {" "}
         </div>
         {" "}
-      </div>
-      {" "}
-    </div>
-    {" "}
-  </section>
-  {" "}
-  {" "}
-  {" "}
-  <section className={"team-section-three about-team-section"}>
-    {" "}
-    <div className={"auto-container"}>
-      {" "}
-      <div className={"sec-title-three text-center"}>
-        {" "}
-        <span className={"sub-title"}>
-          {"Meet The Experts"}
-        </span>
-        {" "}
-        <h2>
-          {"Meet your digital team"}
-        </h2>
-        {" "}
-      </div>
-      {" "}
-      <div className={"row"}>
-        <TeamMemberCards />
       </div>
       {" "}
     </div>

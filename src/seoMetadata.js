@@ -1,6 +1,5 @@
 import { projects } from "./projects.js";
 import { services } from "./services.js";
-import { teamMembers } from "./teamMembers.js";
 
 const siteName = "Q2 Technologies";
 const defaultImage = "/images/banner/banner-1.jpg";
@@ -50,13 +49,6 @@ const metadataByPath = {
       "Explore Q2 Technologies projects, including web applications and business websites built for real customer needs.",
     keywords: ["web development portfolio", "web application projects", "website case studies"],
   },
-  "/team": {
-    title: "Our Team | Q2 Technologies",
-    description:
-      "Meet the people behind Q2 Technologies and learn about the team working on web development and digital services.",
-    keywords: ["Q2 Technologies team", "web development team", "digital services experts"],
-    robots: "noindex, follow",
-  },
   "/contact": {
     title: "Contact Q2 Technologies | Mohali, India",
     description:
@@ -76,24 +68,6 @@ const metadataByPath = {
     keywords: ["web development insights", "software articles", "digital marketing advice"],
     type: "article",
   },
-  "/faq": {
-    title: "Frequently Asked Questions | Q2 Technologies",
-    description:
-      "Find answers to common questions about Q2 Technologies website development, software, SEO, and digital marketing services.",
-    keywords: ["Q2 Technologies FAQ", "web development questions", "digital marketing questions"],
-  },
-  "/pricing": {
-    title: "Service Pricing | Q2 Technologies",
-    description:
-      "Explore Q2 Technologies service options and get in touch to discuss a solution that fits your project requirements.",
-    keywords: ["web development pricing", "software development services", "digital marketing services"],
-  },
-  "/testimonial": {
-    title: "Client Testimonials | Q2 Technologies",
-    description:
-      "Read client feedback about working with Q2 Technologies on websites, software, and digital services.",
-    keywords: ["Q2 Technologies reviews", "client testimonials", "digital agency feedback"],
-  },
   "/privacy-policy": {
     title: "Privacy Policy | Q2 Technologies",
     description:
@@ -106,34 +80,6 @@ const metadataByPath = {
       "Review the terms and conditions that apply to using the Q2 Technologies website and its content.",
     keywords: ["Q2 Technologies terms", "website terms and conditions"],
   },
-  "/shop-products": {
-    title: "Products | Q2 Technologies",
-    description: "Browse products available on the Q2 Technologies website.",
-    keywords: ["Q2 Technologies products", "online shop"],
-  },
-  "/shop-products-sidebar": {
-    title: "Products | Q2 Technologies",
-    description: "Browse products available on the Q2 Technologies website.",
-    keywords: ["Q2 Technologies products", "online shop"],
-    canonicalPath: "/shop-products",
-  },
-  "/shop-product-details": {
-    title: "Product Details | Q2 Technologies",
-    description: "View product information from Q2 Technologies.",
-    keywords: ["Q2 Technologies product details", "online shop"],
-  },
-  "/shop-cart": {
-    title: "Shopping Cart | Q2 Technologies",
-    description: "Review items in your Q2 Technologies shopping cart.",
-    keywords: ["shopping cart", "Q2 Technologies"],
-    robots: "noindex, follow",
-  },
-  "/shop-checkout": {
-    title: "Checkout | Q2 Technologies",
-    description: "Continue to checkout for items in your Q2 Technologies shopping cart.",
-    keywords: ["checkout", "Q2 Technologies"],
-    robots: "noindex, follow",
-  },
   "/404": {
     title: "Page Not Found | Q2 Technologies",
     description: "The page you requested could not be found. Visit Q2 Technologies home to continue browsing.",
@@ -141,21 +87,6 @@ const metadataByPath = {
     robots: "noindex, follow",
   },
 };
-
-const alternateHomePaths = new Set([
-  "/index-1-dark",
-  "/index-1-rtl",
-  "/index-1-single",
-  "/index-2",
-  "/index-2-dark",
-  "/index-2-single",
-  "/index-3",
-  "/index-3-dark",
-  "/index-3-single",
-  "/index-4",
-  "/index-4-dark",
-  "/index-4-single",
-]);
 
 const fallbackNotFoundMetadata = {
   ...metadataByPath["/404"],
@@ -170,14 +101,6 @@ function resolvePageMetadata(pathname, search, page) {
       description: page.pageDescription || fallbackNotFoundMetadata.description,
       robots: page.pageRobots,
       canonicalPath: pathname,
-    };
-  }
-
-  if (alternateHomePaths.has(pathname)) {
-    return {
-      ...homeMetadata,
-      canonicalPath: "/",
-      robots: "noindex, follow",
     };
   }
 
@@ -208,21 +131,6 @@ function resolvePageMetadata(pathname, search, page) {
       canonicalPath: pathname,
       canonicalQuery: { project: project.id },
       robots: projectId && project.id !== projectId ? "noindex, follow" : undefined,
-    };
-  }
-
-  if (pathname === "/team-details") {
-    const memberId = new URLSearchParams(search).get("member");
-    const member = teamMembers.find((item) => item.id === memberId) || teamMembers[0];
-    return {
-      title: `${member.name} | ${siteName}`,
-      description: `Meet ${member.name}, ${member.designation} at Q2 Technologies, and learn about our web development and digital services.`,
-      keywords: [member.name, member.designation, "Q2 Technologies team", "web development"],
-      image: member.image,
-      imageAlt: `${member.name}, ${member.designation} at Q2 Technologies`,
-      canonicalPath: pathname,
-      canonicalQuery: { member: member.id },
-      robots: "noindex, follow",
     };
   }
 

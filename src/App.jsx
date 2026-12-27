@@ -3,10 +3,6 @@ import './App.css';
 import { updatePageMetadata } from './seoMetadata.js';
 
 const legacyPages = import.meta.glob('./legacy/*.jsx');
-const routeAliases = {
-  '/index-4-singe': '/index-4-single',
-  '/shop-details': '/shop-product-details',
-};
 
 function cleanPathname(pathname) {
   const cleanedPathname = pathname.replace(/\.html?$/i, '').replace(/\/+$/, '');
@@ -15,7 +11,7 @@ function cleanPathname(pathname) {
   const canonicalPathname = segments.length === 1 && segments[0].startsWith('page-')
     ? `/${segments[0].slice('page-'.length)}`
     : normalizedPathname;
-  return routeAliases[canonicalPathname] ?? canonicalPathname;
+  return canonicalPathname;
 }
 
 function getPageLoader(pathname) {
@@ -23,9 +19,8 @@ function getPageLoader(pathname) {
   if (segments.length > 1) return legacyPages['./legacy/page-404.jsx'];
 
   const slug = segments[0] || 'index';
-  const filename = slug === 'index-4-single' ? 'index-4-singe' : slug;
-  return legacyPages[`./legacy/${filename}.jsx`]
-    ?? legacyPages[`./legacy/page-${filename}.jsx`]
+  return legacyPages[`./legacy/${slug}.jsx`]
+    ?? legacyPages[`./legacy/page-${slug}.jsx`]
     ?? legacyPages['./legacy/page-404.jsx'];
 }
 
