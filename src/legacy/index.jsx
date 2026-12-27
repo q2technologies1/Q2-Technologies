@@ -60,7 +60,7 @@ export default function PageIndex() {
   {" "}
   {" "}
   {" "}
-  <section className={"banner-section"}>
+  <section className={"banner-section homepage-hero-banner"}>
     {" "}
     <div className={"banner-slider"}>
       {" "}
@@ -74,15 +74,17 @@ export default function PageIndex() {
             {" "}
             <div className={"content-box"}>
               {" "}
-              <h1 data-animation-in={"fadeInLeft"} data-delay-in={"0.2"}>
-                {"Your "}
+              <h1 className={"homepage-hero-title"}>
+                {"Websites that help "}
                 <span>
-                  {"digital partner"}
+                  {"your business grow"}
                 </span>
-                {" for web development & growth"}
               </h1>
+              <p className={"banner-description"}>
+                {"Make a confident first impression with fast, responsive websites designed around your goals."}
+              </p>
               {" "}
-              <a href={"/about"} data-animation-in={"fadeInUp"} data-delay-in={"0.4"} className={"theme-btn"}>
+              <a href={"/about"} className={"theme-btn"}>
                 {"Discover More"}
               </a>
               {" "}
@@ -104,15 +106,17 @@ export default function PageIndex() {
             {" "}
             <div className={"content-box"}>
               {" "}
-              <h1 data-animation-in={"fadeInLeft"} data-delay-in={"0.2"}>
-                {"Your "}
+              <h1 className={"homepage-hero-title"}>
+                {"Web apps designed to "}
                 <span>
-                  {"digital partner"}
+                  {"simplify your work"}
                 </span>
-                {" for web development & growth"}
               </h1>
+              <p className={"banner-description"}>
+                {"Bring customer journeys and everyday workflows together with practical, purpose-built tools."}
+              </p>
               {" "}
-              <a href={"/about"} data-animation-in={"fadeInUp"} data-delay-in={"0.4"} className={"theme-btn"}>
+              <a href={"/about"} className={"theme-btn"}>
                 {"Discover More"}
               </a>
               {" "}
@@ -134,15 +138,17 @@ export default function PageIndex() {
             {" "}
             <div className={"content-box"}>
               {" "}
-              <h1 data-animation-in={"fadeInLeft"} data-delay-in={"0.2"}>
-                {"Your "}
+              <h1 className={"homepage-hero-title"}>
+                {"Digital marketing that "}
                 <span>
-                  {"digital partner"}
+                  {"reaches the right audience"}
                 </span>
-                {" for web development & growth"}
               </h1>
+              <p className={"banner-description"}>
+                {"Grow your online visibility with SEO and campaigns that connect you with more customers."}
+              </p>
               {" "}
-              <a href={"/about"} data-animation-in={"fadeInUp"} data-delay-in={"0.4"} className={"theme-btn"}>
+              <a href={"/about"} className={"theme-btn"}>
                 {"Discover More"}
               </a>
               {" "}

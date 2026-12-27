@@ -48,7 +48,7 @@ export default function PagePageServices() {
   {" "}
   {" "}
   {" "}
-  <section className={"page-title"} style={{ "backgroundImage": "url(images/background/page-title.jpg)" }}>
+  <section className={"page-title services-page-title"} style={{ "backgroundImage": "url(images/background/page-title.jpg)" }}>
     {" "}
     <div className={"auto-container"}>
       {" "}
@@ -71,6 +71,9 @@ export default function PagePageServices() {
         <h1 className={"title"}>
           {"Services"}
         </h1>
+        <p className={"services-page-hero-text"}>
+          {"Explore practical digital solutions for every stage of your business."}
+        </p>
         {" "}
       </div>
       {" "}
