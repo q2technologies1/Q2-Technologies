@@ -1,6 +1,7 @@
 import CopyrightLinks from "./CopyrightLinks.jsx";
 import { services } from "../services.js";
-import orangeLogo from "../../images/Orangelogo.webp";
+
+const orangeLogo = "/images/q2-logo-orange.webp";
 
 const footerServiceSlugs = [
   "website-development",
@@ -22,7 +23,7 @@ export default function SiteFooter() {
                   <div className={"logo"}>
                     <a href={"/"} className={"site-brand footer-site-brand"}>
                       <img className={"site-brand-mark"} src={orangeLogo} alt={""} />
-                      <span className={"site-brand-name"}>{"WebNex"}</span>
+                      <span className={"site-brand-name"}>{"Q2 Technologies"}</span>
                     </a>
                   </div>
                   <div className={"text"}>
@@ -44,7 +45,6 @@ export default function SiteFooter() {
                 <div className={"widget-content"}>
                   <ul className={"user-links"}>
                     <li><a href={"/about"}>{"About"}</a></li>
-                    <li><a href={"/team"}>{"Meet our team"}</a></li>
                     <li><a href={"/projects"}>{"Case stories"}</a></li>
                     <li><a href={"/news-grid"}>{"Latest news"}</a></li>
                     <li><a href={"/contact"}>{"Contact"}</a></li>
@@ -84,9 +84,9 @@ export default function SiteFooter() {
                       </a>
                     </li>
                     <li>
-                      <a href={"mailto:work.webnex@gmail.com"}>
+                      <a href={"mailto:work.q2tecnologies@gmail.com"}>
                         <i className={"fa-solid fa-envelope footer-contact-icon"} aria-hidden={"true"}></i>
-                        {"work.webnex@gmail.com"}
+                        <span className={"footer-contact-email"}>{"work.q2tecnologies@gmail.com"}</span>
                       </a>
                     </li>
                   </ul>

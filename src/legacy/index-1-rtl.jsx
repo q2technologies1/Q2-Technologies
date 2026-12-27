@@ -1,7 +1,7 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 
-export const pageTitle = "WebNex - Web Development & Digital Marketing | Home Page 01 RTL";
+export const pageTitle = "Q2 Technologies - Web Development & Digital Marketing | Home Page 01 RTL";
 export const pageDirection = "rtl";
 export const bodyClassName = "rtl";
 export const htmlClassName = "";

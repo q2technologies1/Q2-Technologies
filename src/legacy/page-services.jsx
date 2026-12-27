@@ -3,7 +3,7 @@ import SiteFooter from "../components/SiteFooter.jsx";
 
 import { services } from "../services.js";
 
-export const pageTitle = "WebNex | Digital Services";
+export const pageTitle = "Q2 Technologies | Digital Services";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -85,7 +85,7 @@ export default function PagePageServices() {
       <div className={"sec-title text-center"}>
         <span className={"sub-title"}>What we do</span>
         <h2>Digital services built around your business</h2>
-        <div className={"text"}>From your first website to custom business software, we design, build, and support digital solutions that help you grow.</div>
+        <div className={"text"}>From websites and web app development to digital marketing and ongoing support, we help your business grow online.</div>
       </div>
       <div className={"row"}>
         {services.map((service, index) => (

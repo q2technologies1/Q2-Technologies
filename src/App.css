@@ -136,6 +136,11 @@
   font: 16px/1.5 sans-serif;
 }
 
+.legacy-page .team-section-two,
+.legacy-page .team-section-three {
+  display: none !important;
+}
+
 .legacy-load-error {
   position: fixed;
   z-index: 99999;
@@ -368,6 +373,25 @@
   margin-bottom: 0;
 }
 
+.legacy-page .footer-style-three .contact-widget .contact-info li:last-child {
+  width: calc(100% + 16px);
+  margin-left: 0;
+}
+
+.legacy-page .footer-style-three .contact-widget .contact-info li:last-child a {
+  display: flex;
+  align-items: flex-start;
+}
+
+.legacy-page .footer-style-three .contact-widget .contact-info li:last-child .footer-contact-icon {
+  flex: 0 0 20px;
+}
+
+.legacy-page .footer-style-three .contact-widget .footer-contact-email {
+  font-size: 16px;
+  min-width: 0;
+}
+
 .legacy-page .footer-style-three .contact-widget .footer-contact-icon {
   display: inline-block;
   width: 20px;
@@ -443,10 +467,9 @@
   line-height: 1.15;
 }
 
-.legal-document-body {
+.legal-document .legal-document-body {
   max-width: 960px;
-  padding-top: 64px;
-  padding-bottom: 80px;
+  padding: 96px 15px;
 }
 
 .legal-document-body section + section {
@@ -499,8 +522,7 @@
     padding: 56px 0;
   }
 
-  .legal-document-body {
-    padding-top: 40px;
-    padding-bottom: 56px;
+  .legal-document .legal-document-body {
+    padding: 64px 15px;
   }
 }

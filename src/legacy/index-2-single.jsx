@@ -1,7 +1,7 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 
-export const pageTitle = "WebNex - Web Development & Digital Marketing | Home Page 02 Single";
+export const pageTitle = "Q2 Technologies - Web Development & Digital Marketing | Home Page 02 Single";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -74,7 +74,7 @@ export default function PageIndex2Single() {
             <div className={"content-box"}>
               {" "}
               <h1 data-animation-in={"fadeInLeft"} data-delay-in={"0.2"}>
-                {"WebNex "}
+                {"Q2 Technologies "}
                 <br />
                 {"Web Agency"}
               </h1>
@@ -102,7 +102,7 @@ export default function PageIndex2Single() {
             <div className={"content-box"}>
               {" "}
               <h1 data-animation-in={"fadeInLeft"} data-delay-in={"0.2"}>
-                {"WebNex "}
+                {"Q2 Technologies "}
                 <br />
                 {"Web Agency"}
               </h1>
@@ -130,7 +130,7 @@ export default function PageIndex2Single() {
             <div className={"content-box"}>
               {" "}
               <h1 data-animation-in={"fadeInLeft"} data-delay-in={"0.2"}>
-                {"WebNex "}
+                {"Q2 Technologies "}
                 <br />
                 {"Web Agency"}
               </h1>

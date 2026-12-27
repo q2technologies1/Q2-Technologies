@@ -3,7 +3,7 @@ import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 import { teamMembers } from "../teamMembers.js";
 
-export const pageTitle = "WebNex - Web Development & Digital Marketing";
+export const pageTitle = "Q2 Technologies - Web Development & Digital Marketing";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -156,7 +156,7 @@ export default function PagePageTeamDetails() {
                 </p>
                 {" "}
                 <p className={"team-details__top-text-1"}>
-                  {`${member.name} is WebNex's ${member.designation}.`}
+                  {`${member.name} is Q2 Technologies' ${member.designation}.`}
                 </p>
                 {" "}
                 {member.email && (

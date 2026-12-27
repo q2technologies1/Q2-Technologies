@@ -2,7 +2,7 @@ import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 import { projects } from "../projects.js";
 
-export const pageTitle = "WebNex | Projects";
+export const pageTitle = "Q2 Technologies | Projects";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";

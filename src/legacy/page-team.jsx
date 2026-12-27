@@ -2,7 +2,7 @@ import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 import TeamMemberCards from "../components/TeamMemberCards.jsx";
 
-export const pageTitle = "WebNex - Web Development & Digital Marketing";
+export const pageTitle = "Q2 Technologies - Web Development & Digital Marketing";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -81,7 +81,7 @@ export default function PagePageTeam() {
     {" "}
     <div className={"auto-container"}>
       <div className={"sec-title-three text-center"}>
-        <span className={"sub-title"}>{"Meet the team behind WebNex"}</span>
+        <span className={"sub-title"}>{"Meet the team behind Q2 Technologies"}</span>
         <h2>{"Meet Our Expert Team"}</h2>
       </div>
       {" "}

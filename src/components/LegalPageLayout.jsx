@@ -15,9 +15,17 @@ export default function LegalPageLayout({ title, sections }) {
     <div className={"page-wrapper"}>
       <SiteHeader />
       <main className={"legal-document"}>
-        <section className={"legal-document-title"}>
+        <section className={"page-title"} style={{ backgroundImage: "url(images/background/page-title.jpg)" }}>
           <div className={"auto-container"}>
-            <h1>{title}</h1>
+            <div className={"title-outer text-center"}>
+              <ul className={"page-breadcrumb"}>
+                <li>
+                  <a href={"/"}>Home</a>
+                </li>
+                <li>{title}</li>
+              </ul>
+              <h1 className={"title"}>{title}</h1>
+            </div>
           </div>
         </section>
         <div className={"auto-container legal-document-body"}>

@@ -1,6 +1,6 @@
 import LegalPageLayout, { legalPageScripts } from "../components/LegalPageLayout.jsx";
 
-export const pageTitle = "WebNex | Privacy Policy";
+export const pageTitle = "Q2 Technologies | Privacy Policy";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -11,7 +11,7 @@ const sections = [
   {
     title: "Information you provide",
     paragraphs: [
-      "When you contact WebNex or submit a form, we may receive the information you enter, such as your name, email address, phone number, and message. The fields vary depending on the form.",
+      "When you contact Q2 Technologies or submit a form, we may receive the information you enter, such as your name, email address, phone number, and message. The fields vary depending on the form.",
     ],
   },
   {
@@ -35,7 +35,7 @@ const sections = [
   {
     title: "Changes and contact",
     paragraphs: [
-      "We may update this policy as our practices or services change. For privacy questions, contact work.webnex@gmail.com.",
+      "We may update this policy as our practices or services change. For privacy questions, contact work.q2tecnologies@gmail.com.",
     ],
   },
 ];

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css';
+import { updatePageMetadata } from './seoMetadata.js';
 
 const legacyPages = import.meta.glob('./legacy/*.jsx');
 const routeAliases = {
@@ -8,17 +9,20 @@ const routeAliases = {
 };
 
 function cleanPathname(pathname) {
-  const cleanedPathname = pathname.replace(/\.html?$/i, '');
+  const cleanedPathname = pathname.replace(/\.html?$/i, '').replace(/\/+$/, '');
   const normalizedPathname = cleanedPathname === '/index' || !cleanedPathname ? '/' : cleanedPathname;
-  const slug = normalizedPathname.split('/').filter(Boolean).pop();
-  const canonicalPathname = slug?.startsWith('page-')
-    ? normalizedPathname.replace(/page-([^/]+)(\/?)$/, '$1$2')
+  const segments = normalizedPathname.split('/').filter(Boolean);
+  const canonicalPathname = segments.length === 1 && segments[0].startsWith('page-')
+    ? `/${segments[0].slice('page-'.length)}`
     : normalizedPathname;
   return routeAliases[canonicalPathname] ?? canonicalPathname;
 }
 
 function getPageLoader(pathname) {
-  const slug = pathname.split('/').filter(Boolean).pop() || 'index';
+  const segments = pathname.split('/').filter(Boolean);
+  if (segments.length > 1) return legacyPages['./legacy/page-404.jsx'];
+
+  const slug = segments[0] || 'index';
   const filename = slug === 'index-4-single' ? 'index-4-singe' : slug;
   return legacyPages[`./legacy/${filename}.jsx`]
     ?? legacyPages[`./legacy/page-${filename}.jsx`]
@@ -90,7 +94,7 @@ export default function App() {
 
   useEffect(() => {
     if (!page) return undefined;
-    document.title = page.pageTitle || 'WebNex — Web Development & Digital Marketing';
+    updatePageMetadata(window.location.pathname, window.location.search, page);
     document.documentElement.dir = page.pageDirection || 'ltr';
     document.documentElement.className = page.htmlClassName || '';
     document.body.className = page.bodyClassName || '';

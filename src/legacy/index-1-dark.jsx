@@ -1,7 +1,7 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 
-export const pageTitle = "WebNex - Web Development & Digital Marketing | Home Page 01 Dark";
+export const pageTitle = "Q2 Technologies - Web Development & Digital Marketing | Home Page 01 Dark";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -390,7 +390,7 @@ export default function PageIndex1Dark() {
                 <div className={"content-box"}>
                   {" "}
                   <h6 className={"title"}>
-                    {"WebNex team"}
+                    {"Q2 Technologies team"}
                   </h6>
                   {" "}
                   <span>

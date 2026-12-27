@@ -2,7 +2,7 @@ import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 import { projects } from "../projects.js";
 
-export const pageTitle = "WebNex - Web Development & Digital Marketing | Home Page 01";
+export const pageTitle = "Q2 Technologies - Web Development & Digital Marketing | Home Page 01";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -390,7 +390,7 @@ export default function PageIndex() {
                 <div className={"content-box"}>
                   {" "}
                   <h6 className={"title"}>
-                    {"WebNex team"}
+                    {"Q2 Technologies team"}
                   </h6>
                   {" "}
                   <span>
@@ -496,7 +496,7 @@ export default function PageIndex() {
               {" "}
               <h4 className={"title"}>
                 <a href={"/service-details?service=web-application-development"}>
-                  {"Web Application Development"}
+                  {"Web App Development"}
                 </a>
               </h4>
               {" "}

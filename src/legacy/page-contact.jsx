@@ -1,7 +1,8 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
+import { handleEmailFormSubmit } from "../contactForm.js";
 
-export const pageTitle = "WebNex | Contact";
+export const pageTitle = "Q2 Technologies | Contact";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -105,7 +106,7 @@ export default function PagePageContact() {
           </div>
           {" "}
           {" "}
-          <form id={"contact_form"} name={"contact_form"} className={""} action={"includes/sendmail.php"} method={"post"}>
+          <form id={"mailto-contact-form"} name={"contact_form"} className={""} onSubmit={handleEmailFormSubmit}>
             {" "}
             <div className={"row"}>
               {" "}
@@ -123,7 +124,7 @@ export default function PagePageContact() {
                 {" "}
                 <div className={"mb-3"}>
                   {" "}
-                  <input name={"form_email"} className={"form-control required email"} type={"email"} placeholder={"Enter Email"} />
+                  <input name={"form_email"} className={"form-control required email"} type={"email"} placeholder={"Enter Email"} required={true} />
                   {" "}
                 </div>
                 {" "}
@@ -137,7 +138,7 @@ export default function PagePageContact() {
                 {" "}
                 <div className={"mb-3"}>
                   {" "}
-                  <input name={"form_subject"} className={"form-control required"} type={"text"} placeholder={"Enter Subject"} />
+                  <input name={"form_subject"} className={"form-control required"} type={"text"} placeholder={"Enter Subject"} required={true} />
                   {" "}
                 </div>
                 {" "}
@@ -157,7 +158,7 @@ export default function PagePageContact() {
             {" "}
             <div className={"mb-3"}>
               {" "}
-              <textarea name={"form_message"} className={"form-control required"} rows={"7"} placeholder={"Enter Message"}></textarea>
+              <textarea name={"form_message"} className={"form-control required"} rows={"7"} placeholder={"Enter Message"} required={true}></textarea>
               {" "}
             </div>
             {" "}
@@ -245,8 +246,8 @@ export default function PagePageContact() {
                     {"Write email"}
                   </h6>
                   {" "}
-                  <a href={"mailto:work.webnex@gmail.com"}>
-                    {"work.webnex@gmail.com"}
+                  <a href={"mailto:work.q2tecnologies@gmail.com"}>
+                    {"work.q2tecnologies@gmail.com"}
                   </a>
                   {" "}
                 </div>

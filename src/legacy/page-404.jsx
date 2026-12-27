@@ -1,7 +1,10 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
+import { handleSearchSubmit } from "../siteSearch.js";
 
-export const pageTitle = "WebNex - Web Development & Digital Marketing";
+export const pageTitle = "Page Not Found | Q2 Technologies";
+export const pageDescription = "The page you requested could not be found. Visit Q2 Technologies home to continue browsing.";
+export const pageRobots = "noindex, follow";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -30,15 +33,6 @@ export const pageScripts = [
   },
   {
     "src": "js/appear.js"
-  },
-  {
-    "src": "js/select2.min.js"
-  },
-  {
-    "src": "js/swiper.min.js"
-  },
-  {
-    "src": "js/owl.js"
   },
   {
     "src": "js/script.js"
@@ -81,11 +75,11 @@ export default function PagePage404() {
               {" for\r\n\t\t\t\t\t\t\twas never existed."}
             </p>
             {" "}
-            <form className={"error-page__form"}>
+            <form className={"error-page__form"} onSubmit={handleSearchSubmit}>
               {" "}
               <div className={"error-page__form-input"}>
                 {" "}
-                <input type={"search"} placeholder={"Search here"} />
+                <input type={"search"} name={"search-field"} placeholder={"Search here"} required={true} />
                 {" "}
                 <button type={"submit"}>
                   <i className={"lnr lnr-icon-magnifier"}></i>

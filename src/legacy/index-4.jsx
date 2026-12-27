@@ -1,7 +1,7 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 
-export const pageTitle = "WebNex - Web Development & Digital Marketing | Home Page 04";
+export const pageTitle = "Q2 Technologies - Web Development & Digital Marketing | Home Page 04";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -1501,7 +1501,7 @@ export default function PageIndex4() {
             {" "}
             <li>
               <i className={"fa-solid fa-envelope"}></i>
-              {"work.webnex@gmail.com"}
+              {"work.q2tecnologies@gmail.com"}
             </li>
             {" "}
             <li>

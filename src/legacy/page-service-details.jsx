@@ -3,7 +3,7 @@ import SiteFooter from "../components/SiteFooter.jsx";
 
 import { services } from "../services.js";
 
-export const pageTitle = "WebNex | Service Details";
+export const pageTitle = "Q2 Technologies | Service Details";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";

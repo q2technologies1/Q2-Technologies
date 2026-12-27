@@ -2,7 +2,7 @@ import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 import TeamMemberCards from "../components/TeamMemberCards.jsx";
 
-export const pageTitle = "WebNex | About";
+export const pageTitle = "Q2 Technologies | About";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -185,7 +185,7 @@ export default function PagePageAbout() {
                 <div className={"content-box"}>
                   {" "}
                   <h6 className={"title"}>
-                    {"WebNex team"}
+                    {"Q2 Technologies team"}
                   </h6>
                   {" "}
                   <span>

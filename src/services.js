@@ -32,7 +32,7 @@ export const services = [
   },
   {
     slug: "web-application-development",
-    title: "Web Application Development",
+    title: "Web App Development",
     summary: "Custom web apps that streamline workflows and serve your customers.",
     overview: "We develop secure, browser-based applications that bring your product idea or business process online.",
     approach: "We map user needs and workflows first, then design, build, and test the application in clear, manageable stages.",
@@ -275,37 +275,6 @@ export const services = [
       {
         question: "Can support be arranged on an ongoing basis?",
         answer: "Yes. We can agree on a recurring maintenance scope and a process for handling additional requests."
-      }
-    ]
-  },
-  {
-    slug: "custom-software-development",
-    title: "Custom Software Development",
-    summary: "Purpose-built software that fits your unique processes and requirements.",
-    overview: "We turn specific business challenges into software designed around your workflows, users, and technical environment.",
-    approach: "We clarify requirements, define a practical first release, and build iteratively so you can validate the solution as it takes shape.",
-    highlights: [
-      {
-        title: "Designed for your workflows",
-        text: "Build tools around your actual processes instead of forcing work into a generic system."
-      },
-      {
-        title: "Iterative delivery",
-        text: "Break complex requirements into clear milestones and useful releases."
-      }
-    ],
-    faqs: [
-      {
-        question: "When should we consider custom software?",
-        answer: "Custom software can help when standard tools do not support important workflows or integrations your business depends on."
-      },
-      {
-        question: "Can the software connect to our existing tools?",
-        answer: "We can assess your systems and design integrations where suitable APIs and access are available."
-      },
-      {
-        question: "How does a custom software project begin?",
-        answer: "We start by understanding the problem, users, constraints, and desired outcomes, then define scope and a delivery plan."
       }
     ]
   }

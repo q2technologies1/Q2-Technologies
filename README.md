@@ -1,4 +1,4 @@
-# WebNex React + Vite
+# Q2 Technologies React + Vite
 
 The site runs as a React application with Vite. Each page is a JSX component in
 `src/legacy/`; page-specific titles, stylesheets, and legacy interaction scripts

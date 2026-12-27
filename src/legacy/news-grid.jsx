@@ -1,7 +1,7 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 
-export const pageTitle = "WebNex | Blogs";
+export const pageTitle = "Q2 Technologies | Blogs";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";

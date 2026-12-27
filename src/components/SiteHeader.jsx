@@ -1,5 +1,7 @@
-import orangeLogo from '../../images/Orangelogo.webp';
-import whiteLogo from '../../images/Whitelogo.webp';
+import { handleSearchSubmit } from "../siteSearch.js";
+
+const orangeLogo = "/images/q2-logo-orange.webp";
+const whiteLogo = "/images/q2-technologies-white.webp";
 
 export default function SiteHeader() {
   return (
@@ -17,7 +19,7 @@ export default function SiteHeader() {
               {" "}
               <li>
                 <i className={"fa fa-envelope"}></i>
-                {"work.webnex@gmail.com"}
+                {"work.q2tecnologies@gmail.com"}
               </li>
               {" "}
               <li>
@@ -78,11 +80,8 @@ export default function SiteHeader() {
             {" "}
             <div className={"logo"}>
               <a href={"/"} className={"site-brand"}>
-                <picture className={"site-brand-mark"}>
-                  <source media={"(max-width: 767.98px)"} srcSet={orangeLogo} />
-                  <img src={whiteLogo} alt={""} />
-                </picture>
-                <span className={"site-brand-name"}>WebNex</span>
+                <img className={"site-brand-mark"} src={whiteLogo} alt={""} />
+                <span className={"site-brand-name"}>Q2 Technologies</span>
               </a>
             </div>
             {" "}
@@ -151,7 +150,7 @@ export default function SiteHeader() {
           <div className={"nav-logo"}>
             <a href={"/"} className={"site-brand"}>
               <img className={"site-brand-mark"} src={whiteLogo} alt={""} />
-              <span className={"site-brand-name"}>WebNex</span>
+              <span className={"site-brand-name"}>Q2 Technologies</span>
             </a>
           </div>
           {" "}
@@ -198,8 +197,8 @@ export default function SiteHeader() {
                 {"Send Email"}
               </span>
               {" "}
-              <a href={"mailto:work.webnex@gmail.com"}>
-                {"work.webnex@gmail.com"}
+              <a href={"mailto:work.q2tecnologies@gmail.com"}>
+                {"work.q2tecnologies@gmail.com"}
               </a>
               {" "}
             </div>
@@ -267,13 +266,13 @@ export default function SiteHeader() {
       {" "}
       <div className={"search-inner"}>
         {" "}
-        <form method={"post"} action={"index.html"}>
+        <form onSubmit={handleSearchSubmit}>
           {" "}
           <div className={"form-group"}>
             {" "}
-            <input type={"search"} name={"search-field"} defaultValue={""} placeholder={"Search..."} required={true} />
+            <input type={"search"} name={"search-field"} defaultValue={""} placeholder={"Search pages, services, projects..."} aria-label={"Search the website"} required={true} />
             {" "}
-            <button type={"submit"}>
+            <button type={"submit"} aria-label={"Search"}>
               <i className={"fa fa-search"}></i>
             </button>
             {" "}
@@ -298,7 +297,7 @@ export default function SiteHeader() {
             {" "}
             <a href={"/"} className={"site-brand"} title={""}>
               <img className={"site-brand-mark"} src={orangeLogo} alt={""} />
-              <span className={"site-brand-name"}>WebNex</span>
+              <span className={"site-brand-name"}>Q2 Technologies</span>
             </a>
             {" "}
           </div>
