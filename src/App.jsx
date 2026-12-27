@@ -34,6 +34,7 @@ function loadScript(script) {
     const element = document.createElement('script');
     element.dataset.legacyPageScript = 'true';
     if (script.src) {
+      element.async = false;
       element.src = new URL(script.src, window.location.origin).href;
       element.onload = resolve;
       element.onerror = () => reject(new Error(`Unable to load ${script.src}`));
@@ -116,8 +117,17 @@ export default function App() {
 
     let active = true;
     async function initializePageScripts() {
-      const failures = [];
-      for (const script of orderedScripts(page.pageScripts)) {
+      const scripts = orderedScripts(page.pageScripts);
+      const externalScripts = scripts.filter((script) => script.src);
+      const inlineScripts = scripts.filter((script) => !script.src);
+      const results = await Promise.allSettled(
+        externalScripts.map((script) => loadScript(script)),
+      );
+      const failures = results
+        .filter((result) => result.status === 'rejected')
+        .map((result) => result.reason.message);
+
+      for (const script of inlineScripts) {
         if (!active) return;
         try {
           await loadScript(script);
@@ -141,7 +151,7 @@ export default function App() {
   if (pageLoadError) {
     return <main className="legacy-load-error" role="alert">{pageLoadError}</main>;
   }
-  if (!page) return <div className="legacy-loading">Loading page…</div>;
+  if (!page) return null;
 
   const PageComponent = page.default;
   return (

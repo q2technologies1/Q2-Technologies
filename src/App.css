@@ -2,6 +2,10 @@
   min-height: 100vh;
 }
 
+.legacy-page .preloader {
+  display: none !important;
+}
+
 @media (min-width: 992px) {
   .legacy-page .main-header.header-style-three.v1 .header-lower .main-box {
     justify-content: space-between;
@@ -126,14 +130,6 @@
 .legacy-page .testimonial-section .testi-slider .slick-next:focus-visible {
   outline: 3px solid rgba(255, 255, 255, 0.9);
   outline-offset: 2px;
-}
-
-.legacy-loading {
-  display: grid;
-  min-height: 100vh;
-  place-items: center;
-  color: #717171;
-  font: 16px/1.5 sans-serif;
 }
 
 .legacy-page .team-section-two,
