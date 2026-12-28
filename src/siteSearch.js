@@ -5,6 +5,7 @@ import { navigateTo } from "./navigation.js";
 const searchablePages = [
   { title: "Home", href: "/", keywords: "homepage main Q2 Technologies" },
   { title: "About Us", href: "/about", keywords: "company about" },
+  { title: "Careers", href: "/careers", keywords: "company jobs employment work with us" },
   { title: "Projects", href: "/projects", keywords: "portfolio case studies work" },
   { title: "Services", href: "/services", keywords: "solutions what we do" },
   { title: "Contact", href: "/contact", keywords: "contact us email phone location" },

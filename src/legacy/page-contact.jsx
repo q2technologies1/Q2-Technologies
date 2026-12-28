@@ -223,9 +223,6 @@ export default function PagePageContact() {
                   </h6>
                   {" "}
                   <a href={"tel:9206226635"}>
-                    <span>
-                      {"Free"}
-                    </span>
                     {" 9206226635"}
                   </a>
                   {" "}
@@ -247,8 +244,8 @@ export default function PagePageContact() {
                     {"Write email"}
                   </h6>
                   {" "}
-                  <a href={"mailto:work.q2tecnologies@gmail.com"}>
-                    {"work.q2tecnologies@gmail.com"}
+                  <a href={"mailto:work.q2technologies@gmail.com"}>
+                    {"work.q2technologies@gmail.com"}
                   </a>
                   {" "}
                 </div>
@@ -270,7 +267,7 @@ export default function PagePageContact() {
                   </h6>
                   {" "}
                   <span>
-                    {"Sector 127, Mohali, India"}
+                    {"Sector 74, Industrial Area, Mohali, India"}
                   </span>
                   {" "}
                 </div>
@@ -293,7 +290,7 @@ export default function PagePageContact() {
   {" "}
   <section className={"map-section"}>
     {" "}
-    <iframe className={"map w-100"} src={"https://maps.google.com/maps?width=100%25&height=600&hl=en&q=Sector%20127%2C%20Mohali%2C%20India&t=&z=14&ie=UTF8&iwloc=B&output=embed"}></iframe>
+    <iframe className={"map w-100"} src={"https://maps.google.com/maps?width=100%25&height=600&hl=en&q=Sector%2074%2C%20Industrial%20Area%2C%20Mohali%2C%20India&t=&z=14&ie=UTF8&iwloc=B&output=embed"}></iframe>
     {" "}
   </section>
   {" "}

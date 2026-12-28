@@ -35,7 +35,7 @@ const sections = [
   {
     title: "Changes and contact",
     paragraphs: [
-      "We may update these terms or website content from time to time. Questions about these terms can be sent to work.q2tecnologies@gmail.com.",
+      "We may update these terms or website content from time to time. Questions about these terms can be sent to work.q2technologies@gmail.com.",
     ],
   },
 ];

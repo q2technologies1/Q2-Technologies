@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { handleSearchSubmit } from "../siteSearch.js";
 import { services } from "../services.js";
 
@@ -6,10 +6,15 @@ const orangeLogo = "/images/q2-logo-orange.webp";
 const whiteLogo = "/images/q2-technologies-white.webp";
 const navigationLinks = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
+  { href: "/about", label: "Company" },
   { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
   { href: "/news-grid", label: "Blogs" },
+];
+
+const companyPages = [
+  { href: "/about", label: "About" },
+  { href: "/careers", label: "Careers" },
 ];
 
 const serviceMenuGroups = [
@@ -50,30 +55,19 @@ function ServicesNavigationItem() {
         }
       }}
     >
-      <button
+      <a
         className={"services-nav-trigger"}
-        type={"button"}
+        href={"/services"}
         aria-expanded={isOpen}
-        onClick={() => setIsOpen(true)}
+        onClick={() => {
+          setHasFocus(false);
+          setIsOpen(false);
+        }}
       >
         {"Services"}
         <i className={"fa-solid fa-angle-down services-nav-chevron"} aria-hidden={"true"}></i>
-      </button>
+      </a>
       <div className={"services-mega-menu"}>
-        <div className={"services-mega-menu-header"}>
-          <h2>{"Our Services"}</h2>
-          <a
-            className={"services-all-link"}
-            href={"/services"}
-            onClick={() => {
-              setHasFocus(false);
-              setIsOpen(false);
-            }}
-          >
-            {"All Services"}
-            <i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i>
-          </a>
-        </div>
         <div className={"services-mega-menu-columns"}>
           {serviceMenuGroups.map(({ title, slugs }) => (
             <section className={"services-mega-menu-group"} key={title}>
@@ -81,7 +75,15 @@ function ServicesNavigationItem() {
               <ul>
                 {services.filter((service) => slugs.includes(service.slug)).map((service) => (
                   <li key={service.slug}>
-                    <a href={`/service-details?service=${service.slug}`}>{service.title}</a>
+                    <a
+                      href={`/service-details?service=${service.slug}`}
+                      onClick={() => {
+                        setHasFocus(false);
+                        setIsOpen(false);
+                      }}
+                    >
+                      {service.title}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -93,9 +95,57 @@ function ServicesNavigationItem() {
   );
 }
 
+function CompanyNavigationItem({ mobile = false } = {}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+  const menuId = useId();
+
+  return (
+    <li
+      className={`company-nav-item${mobile ? " company-nav-item-mobile" : ""}${isOpen ? " is-open" : ""}`}
+      onMouseEnter={mobile ? undefined : () => setIsOpen(true)}
+      onMouseLeave={mobile ? undefined : () => {
+        if (!hasFocus) setIsOpen(false);
+      }}
+      onFocus={() => {
+        if (!mobile) {
+          setHasFocus(true);
+          setIsOpen(true);
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setHasFocus(false);
+          setIsOpen(false);
+        }
+      }}
+    >
+      <button
+        className={"company-nav-trigger"}
+        type={"button"}
+        aria-expanded={isOpen}
+        aria-controls={menuId}
+        onClick={() => setIsOpen((open) => (mobile ? !open : true))}
+      >
+        {"Company"}
+        <i className={"fa-solid fa-angle-down company-nav-chevron"} aria-hidden={"true"}></i>
+      </button>
+      <ul className={"company-nav-menu"} id={menuId}>
+        {companyPages.map(({ href, label }) => (
+          <li key={href}>
+            <a href={href} onClick={() => setIsOpen(false)}>{label}</a>
+          </li>
+        ))}
+      </ul>
+    </li>
+  );
+}
+
 function NavigationLinks({ includeServicesMenu = false } = {}) {
   return navigationLinks.map(({ href, label }) => (
-    href === "/services" && includeServicesMenu
+    label === "Company"
+      ? <CompanyNavigationItem key={href} mobile={!includeServicesMenu} />
+      : href === "/services" && includeServicesMenu
       ? <ServicesNavigationItem key={href} />
       : <li key={href}><a href={href}>{label}</a></li>
   ));
@@ -117,12 +167,12 @@ export default function SiteHeader() {
               {" "}
               <li>
                 <i className={"fa fa-envelope"}></i>
-                {"work.q2tecnologies@gmail.com"}
+                {"work.q2technologies@gmail.com"}
               </li>
               {" "}
               <li>
                 <i className={"fa fa-location"}></i>
-                {"Sector 127, Mohali, India"}
+                {"Sector 74, Industrial Area, Mohali, India"}
               </li>
               {" "}
             </ul>
@@ -258,7 +308,7 @@ export default function SiteHeader() {
             </a>
             <div className={"mobile-menu-contact-item"}>
               <i className={"fa-solid fa-location-dot"} aria-hidden={"true"}></i>
-              <span>{"Sector 127, Mohali, India"}</span>
+              <span>{"Sector 74, Industrial Area, Mohali, India"}</span>
             </div>
           </div>
           <a className={"mobile-menu-contact-cta"} href={"/contact"}>{"Contact Us"}</a>

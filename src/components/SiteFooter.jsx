@@ -46,6 +46,7 @@ export default function SiteFooter() {
                 <div className={"widget-content"}>
                   <ul className={"user-links"}>
                     <li><a href={"/about"}>{"About"}</a></li>
+                    <li><a href={"/careers"}>{"Careers"}</a></li>
                     <li><a href={"/projects"}>{"Case stories"}</a></li>
                     <li><a href={"/news-grid"}>{"Latest news"}</a></li>
                     <li><a href={"/contact"}>{"Contact"}</a></li>
@@ -75,7 +76,7 @@ export default function SiteFooter() {
                 <div className={"widget-content"}>
                   <div className={"text"}>
                     <i className={"fa-solid fa-location-dot footer-contact-icon"} aria-hidden={"true"}></i>
-                    {"Sector 127, Mohali, India"}
+                    {"Sector 74, Industrial Area, Mohali, India"}
                   </div>
                   <ul className={"contact-info"}>
                     <li>
@@ -85,9 +86,9 @@ export default function SiteFooter() {
                       </a>
                     </li>
                     <li>
-                      <a href={"mailto:work.q2tecnologies@gmail.com"}>
+                      <a href={"mailto:work.q2technologies@gmail.com"}>
                         <i className={"fa-solid fa-envelope footer-contact-icon"} aria-hidden={"true"}></i>
-                        <span className={"footer-contact-email"}>{"work.q2tecnologies@gmail.com"}</span>
+                        <span className={"footer-contact-email"}>{"work.q2technologies@gmail.com"}</span>
                       </a>
                     </li>
                   </ul>

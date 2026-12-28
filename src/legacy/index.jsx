@@ -1422,7 +1422,7 @@ export default function PageIndex() {
             {" "}
             <div className={"goole-iframe"}>
               {" "}
-              <iframe src={"https://maps.google.com/maps?width=100%25&height=600&hl=en&q=Sector%20127%2C%20Mohali%2C%20India&t=&z=14&ie=UTF8&iwloc=B&output=embed"}>
+              <iframe src={"https://maps.google.com/maps?width=100%25&height=600&hl=en&q=Sector%2074%2C%20Industrial%20Area%2C%20Mohali%2C%20India&t=&z=14&ie=UTF8&iwloc=B&output=embed"}>
                 {" "}
               </iframe>
               {" "}

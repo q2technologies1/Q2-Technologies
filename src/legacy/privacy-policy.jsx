@@ -35,7 +35,7 @@ const sections = [
   {
     title: "Changes and contact",
     paragraphs: [
-      "We may update this policy as our practices or services change. For privacy questions, contact work.q2tecnologies@gmail.com.",
+      "We may update this policy as our practices or services change. For privacy questions, contact work.q2technologies@gmail.com.",
     ],
   },
 ];

@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const contactEmail = "work.q2tecnologies@gmail.com";
+const contactEmail = "work.q2technologies@gmail.com";
 
 export function useContactForm() {
   const [status, setStatus] = useState(null);

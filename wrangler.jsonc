@@ -14,6 +14,6 @@
   },
   "vars": {
     "RESEND_FROM_EMAIL": "onboarding@resend.dev",
-    "CONTACT_TO_EMAIL": "work.q2tecnologies@gmail.com"
+    "CONTACT_TO_EMAIL": "work.q2technologies@gmail.com"
   }
 }

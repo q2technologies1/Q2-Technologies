@@ -34,6 +34,12 @@ const metadataByPath = {
       "Meet Q2 Technologies, a digital solutions team helping businesses grow through clear, reliable web experiences and software.",
     keywords: ["about Q2 Technologies", "web development company", "digital solutions", "Mohali"],
   },
+  "/careers": {
+    title: "Careers at Q2 Technologies | Join Our Team",
+    description:
+      "Explore careers at Q2 Technologies. Share your experience and interest in building useful digital experiences, websites, apps, and software.",
+    keywords: ["careers at Q2 Technologies", "digital careers", "web development jobs", "Mohali"],
+  },
   "/services": {
     title: "Web Development & Digital Marketing Services | Q2 Technologies",
     description:
@@ -224,10 +230,11 @@ export function updatePageMetadata(pathname, search, page) {
         "@id": `${siteUrl}#organization`,
         name: siteName,
         url: siteUrl,
-        email: "work.q2tecnologies@gmail.com",
+        email: "work.q2technologies@gmail.com",
         logo: new URL("/images/q2-logo-orange.webp", window.location.origin).href,
         address: {
           "@type": "PostalAddress",
+          streetAddress: "Sector 74, Industrial Area",
           addressLocality: "Mohali",
           addressCountry: "IN",
         },

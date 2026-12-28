@@ -77,18 +77,18 @@ export default function PagePageProjectDetails() {
               <div className={"col-xl-10"}>
                 <div className={"project-details__content-right"}>
                   <div className={"project-details__details-box pb-25"}>
-                    <div className={"row"}>
+                    <div className={"project-details__details-grid"}>
                       {[
                         { label: "Client", value: project.client },
                         { label: "Project type", value: project.category },
                         { label: project.contextLabel, value: project.context },
                       ].map((detail) => (
-                        <div className={"col-6 col-md-3"} key={detail.label}>
+                        <div className={"project-details__detail"} key={detail.label}>
                           <p className={"project-details__client"}>{detail.label}</p>
                           <h4 className={"project-details__name"}>{detail.value}</h4>
                         </div>
                       ))}
-                      <div className={"col-6 col-md-3"}>
+                      <div className={"project-details__detail project-details__detail-website"}>
                         <p className={"project-details__client"}>{"Website"}</p>
                         <h4 className={"project-details__name"}>
                           <a href={project.website} target={"_blank"} rel={"noopener noreferrer"}>
