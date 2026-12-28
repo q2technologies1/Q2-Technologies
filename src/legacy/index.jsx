@@ -1,6 +1,7 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 import IndustriesSection from "../components/IndustriesSection.jsx";
+import { useContactForm } from "../contactForm.js";
 import { projects } from "../projects.js";
 
 export const pageTitle = "Q2 Technologies - Web Development & Digital Marketing | Home Page 01";
@@ -50,6 +51,8 @@ export const pageScripts = [
 ];
 
 export default function PageIndex() {
+  const { handleSubmit, status, isSubmitting } = useContactForm();
+
   return (
     <>
       {" "}
@@ -1326,7 +1329,7 @@ export default function PageIndex() {
               </div>
               {" "}
               {" "}
-              <form method={"post"} action={"get"} id={"contact-form"}>
+              <form id={"homepage-contact-form"} onSubmit={handleSubmit}>
                 {" "}
                 <div className={"row"}>
                   {" "}
@@ -1334,7 +1337,7 @@ export default function PageIndex() {
                     {" "}
                     <div className={"input-outer"}>
                       {" "}
-                      <input type={"email"} name={"Email"} placeholder={"Your name"} required={true} />
+                      <input type={"text"} name={"name"} placeholder={"Your name"} required={true} />
                       {" "}
                     </div>
                     {" "}
@@ -1344,7 +1347,7 @@ export default function PageIndex() {
                     {" "}
                     <div className={"input-outer"}>
                       {" "}
-                      <input type={"text"} name={"Phone"} placeholder={"E-mail Address"} required={true} />
+                      <input type={"email"} name={"email"} placeholder={"E-mail Address"} required={true} />
                       {" "}
                     </div>
                     {" "}
@@ -1354,7 +1357,7 @@ export default function PageIndex() {
                     {" "}
                     <div className={"input-outer"}>
                       {" "}
-                      <input type={"text"} name={"Phone"} placeholder={"Phone Number"} required={true} />
+                      <input type={"tel"} name={"phone"} placeholder={"Phone Number"} required={true} />
                       {" "}
                     </div>
                     {" "}
@@ -1364,7 +1367,7 @@ export default function PageIndex() {
                     {" "}
                     <div className={"input-outer"}>
                       {" "}
-                      <input type={"text"} name={"Phone"} placeholder={"Your Problem"} required={true} />
+                      <input type={"text"} name={"subject"} placeholder={"Your Problem"} required={true} />
                       {" "}
                     </div>
                     {" "}
@@ -1380,11 +1383,22 @@ export default function PageIndex() {
                     {" "}
                   </div>
                   {" "}
+                  <input name={"website"} type={"hidden"} defaultValue={""} />
+                  {status && (
+                    <div className={"form-group col-lg-12"}>
+                      <div
+                        className={`alert ${status.type === "success" ? "alert-success" : "alert-danger"}`}
+                        role={status.type === "success" ? "status" : "alert"}
+                      >
+                        {status.message}
+                      </div>
+                    </div>
+                  )}
+                  {" "}
                   <div className={"form-group col-lg-5"}>
-                    {" "}
-                    <button className={"theme-btn"} type={"submit"} name={"submit-form"}>
+                    <button className={"theme-btn"} type={"submit"} name={"submit-form"} disabled={isSubmitting}>
                       <span className={"btn-title"}>
-                        {"Send message"}
+                        {isSubmitting ? "Sending..." : "Send message"}
                       </span>
                     </button>
                     {" "}

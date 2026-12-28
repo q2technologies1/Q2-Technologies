@@ -1,6 +1,6 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
-import { handleEmailFormSubmit } from "../contactForm.js";
+import { useContactForm } from "../contactForm.js";
 
 export const pageTitle = "Q2 Technologies | Contact";
 export const pageDirection = "ltr";
@@ -32,6 +32,8 @@ export const pageScripts = [
 ];
 
 export default function PagePageContact() {
+  const { handleSubmit, status, isSubmitting, clearStatus } = useContactForm();
+
   return (
     <>
       {" "}
@@ -97,7 +99,7 @@ export default function PagePageContact() {
           </div>
           {" "}
           {" "}
-          <form id={"mailto-contact-form"} name={"contact_form"} className={""} onSubmit={handleEmailFormSubmit}>
+          <form id={"contact-page-form"} name={"contact_form"} className={""} onSubmit={handleSubmit} onReset={clearStatus}>
             {" "}
             <div className={"row"}>
               {" "}
@@ -105,7 +107,7 @@ export default function PagePageContact() {
                 {" "}
                 <div className={"mb-3"}>
                   {" "}
-                  <input name={"form_name"} className={"form-control"} type={"text"} placeholder={"Enter Name"} />
+                  <input name={"name"} className={"form-control"} type={"text"} placeholder={"Enter Name"} required={true} />
                   {" "}
                 </div>
                 {" "}
@@ -115,7 +117,7 @@ export default function PagePageContact() {
                 {" "}
                 <div className={"mb-3"}>
                   {" "}
-                  <input name={"form_email"} className={"form-control required email"} type={"email"} placeholder={"Enter Email"} required={true} />
+                  <input name={"email"} className={"form-control required email"} type={"email"} placeholder={"Enter Email"} required={true} />
                   {" "}
                 </div>
                 {" "}
@@ -129,7 +131,7 @@ export default function PagePageContact() {
                 {" "}
                 <div className={"mb-3"}>
                   {" "}
-                  <input name={"form_subject"} className={"form-control required"} type={"text"} placeholder={"Enter Subject"} required={true} />
+                  <input name={"subject"} className={"form-control required"} type={"text"} placeholder={"Enter Subject"} required={true} />
                   {" "}
                 </div>
                 {" "}
@@ -139,7 +141,7 @@ export default function PagePageContact() {
                 {" "}
                 <div className={"mb-3"}>
                   {" "}
-                  <input name={"form_phone"} className={"form-control"} type={"text"} placeholder={"Enter Phone"} />
+                  <input name={"phone"} className={"form-control"} type={"tel"} placeholder={"Enter Phone"} />
                   {" "}
                 </div>
                 {" "}
@@ -149,17 +151,17 @@ export default function PagePageContact() {
             {" "}
             <div className={"mb-3"}>
               {" "}
-              <textarea name={"form_message"} className={"form-control required"} rows={"7"} placeholder={"Enter Message"} required={true}></textarea>
+              <textarea name={"message"} className={"form-control required"} rows={"7"} placeholder={"Enter Message"} required={true}></textarea>
               {" "}
             </div>
             {" "}
             <div className={"mb-5"}>
               {" "}
-              <input name={"form_botcheck"} className={"form-control"} type={"hidden"} defaultValue={""} />
+              <input name={"website"} className={"form-control"} type={"hidden"} defaultValue={""} />
               {" "}
-              <button type={"submit"} className={"theme-btn btn-style-one"} data-loading-text={"Please wait..."}>
+              <button type={"submit"} className={"theme-btn btn-style-one"} data-loading-text={"Please wait..."} disabled={isSubmitting}>
                 <span className={"btn-title"}>
-                  {"Send message"}
+                  {isSubmitting ? "Sending..." : "Send message"}
                 </span>
               </button>
               {" "}
@@ -173,6 +175,14 @@ export default function PagePageContact() {
             {" "}
           </form>
           {" "}
+          {status && (
+            <div
+              className={`alert ${status.type === "success" ? "alert-success" : "alert-danger"}`}
+              role={status.type === "success" ? "status" : "alert"}
+            >
+              {status.message}
+            </div>
+          )}
           {" "}
         </div>
         {" "}

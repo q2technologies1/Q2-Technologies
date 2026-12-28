@@ -19,3 +19,24 @@ npm run dev
 
 Create a production build with `npm run build`, then preview it with
 `npm run preview`.
+
+## Contact form setup
+
+The homepage and Contact page send submissions to the Cloudflare Pages
+Function at `/api/contact`. Configure these variables in Cloudflare Pages for
+both production and preview deployments:
+
+- `RESEND_API_KEY` — add this as a secret.
+- `RESEND_FROM_EMAIL` — an email address on a domain verified in Resend.
+
+Submissions are delivered to `work.q2tecnologies@gmail.com`. Never expose the
+Resend key in frontend code or a `VITE_*` variable. The key shared in chat
+should be revoked and replaced before production use.
+
+For local Pages Functions testing, create an ignored `.dev.vars` file with
+those two variables, then run:
+
+```sh
+npm run build
+npx wrangler pages dev dist
+```
