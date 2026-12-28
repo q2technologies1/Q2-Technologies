@@ -102,8 +102,20 @@ export async function onRequestPost({ request, env }) {
   }
 
   if (!resendResponse.ok) {
-    console.error("Resend rejected the contact form email with status", resendResponse.status);
-    return jsonResponse({ error: "We could not send your message right now. Please try again later." }, 502);
+    const resendError = await resendResponse.json().catch(() => null);
+    console.error("Resend rejected the contact form email with status", resendResponse.status, resendError?.name);
+
+    if (resendResponse.status === 401) {
+      return jsonResponse({ error: "Resend rejected the API key. Check the RESEND_API_KEY Worker secret." }, 502);
+    }
+
+    if (resendResponse.status === 403) {
+      return jsonResponse({
+        error: "Resend rejected the sender or recipient. With onboarding@resend.dev, the recipient must be the email on your Resend account.",
+      }, 502);
+    }
+
+    return jsonResponse({ error: "Resend rejected the email. Check the sender address and recipient configuration." }, 502);
   }
 
   return jsonResponse({ message: "Message sent." });

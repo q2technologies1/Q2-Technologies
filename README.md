@@ -29,8 +29,10 @@ submit to `/api/contact`, which sends messages using Resend.
 Because this Worker uses static assets, its non-secret variables are
 configuration-managed rather than editable in the dashboard. Edit
 `RESEND_FROM_EMAIL` and `CONTACT_TO_EMAIL` under `vars` in `wrangler.jsonc`.
-The sender address must belong to a domain verified in Resend. The default
-recipient is the site's existing contact email.
+The current `onboarding@resend.dev` sender is for testing only; Resend only
+delivers those test emails to the email address on your Resend account. For
+public contact-form delivery, use a sender address on a domain verified in
+Resend. `CONTACT_TO_EMAIL` is the inbox that receives submissions.
 
 The Resend API key must be stored as a Worker secret, not in `vars`, frontend
 code, or a `VITE_*` variable. The key shared in chat should be revoked and
