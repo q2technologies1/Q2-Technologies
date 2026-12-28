@@ -29,10 +29,12 @@ submit to `/api/contact`, which sends messages using Resend.
 Because this Worker uses static assets, its non-secret variables are
 configuration-managed rather than editable in the dashboard. Edit
 `RESEND_FROM_EMAIL` and `CONTACT_TO_EMAIL` under `vars` in `wrangler.jsonc`.
+`keep_vars` preserves dashboard-configured variables when Wrangler deploys.
 The current `onboarding@resend.dev` sender is for testing only; Resend only
 delivers those test emails to the email address on your Resend account. For
 public contact-form delivery, use a sender address on a domain verified in
-Resend. `CONTACT_TO_EMAIL` is the inbox that receives submissions.
+Resend. While using the onboarding sender, `CONTACT_TO_EMAIL` must match your
+Resend account email.
 
 The Resend API key must be stored as a Worker secret, not in `vars`, frontend
 code, or a `VITE_*` variable. The key shared in chat should be revoked and
@@ -45,6 +47,10 @@ npm run build
 npx wrangler deploy
 npx wrangler secret put RESEND_API_KEY
 ```
+
+Wrangler secrets are encrypted and are not removed by normal deployments.
+If the key is missing, run `npx wrangler secret put RESEND_API_KEY`; do not
+add it as a plain-text `vars` entry.
 
 For local testing, create an ignored `.dev.vars` file containing the
 `RESEND_API_KEY`, then run:

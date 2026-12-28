@@ -2,6 +2,10 @@
   "name": "webnex",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-28",
+  "keep_vars": true,
+  "secrets": {
+    "required": ["RESEND_API_KEY"]
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
