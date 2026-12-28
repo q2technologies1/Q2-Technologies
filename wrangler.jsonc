@@ -1,0 +1,15 @@
+{
+  "name": "webnex",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "RESEND_FROM_EMAIL": "hello@your-verified-domain.com",
+    "CONTACT_TO_EMAIL": "work.q2tecnologies@gmail.com"
+  }
+}

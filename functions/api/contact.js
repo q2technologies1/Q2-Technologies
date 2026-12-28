@@ -1,4 +1,3 @@
-const contactEmail = "work.q2tecnologies@gmail.com";
 const maxRequestBytes = 12 * 1024;
 
 function jsonResponse(body, status = 200) {
@@ -66,8 +65,11 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: "Please enter a valid email address." }, 400);
   }
 
-  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL) {
-    console.error("Contact form is missing RESEND_API_KEY or RESEND_FROM_EMAIL.");
+  const apiKey = env.RESEND_API_KEY?.trim();
+  const fromEmail = env.RESEND_FROM_EMAIL?.trim();
+  const contactEmail = env.CONTACT_TO_EMAIL?.trim();
+  if (!apiKey || !fromEmail || !contactEmail) {
+    console.error("Contact form is missing RESEND_API_KEY, RESEND_FROM_EMAIL, or CONTACT_TO_EMAIL.");
     return jsonResponse({ error: "The contact form is not configured yet. Please contact us by email." }, 500);
   }
 
@@ -76,11 +78,11 @@ export async function onRequestPost({ request, env }) {
     resendResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: `Q2 Technologies <${env.RESEND_FROM_EMAIL}>`,
+        from: `Q2 Technologies <${fromEmail}>`,
         to: [contactEmail],
         reply_to: email,
         subject: `Website inquiry: ${subject}`,

@@ -20,23 +20,34 @@ npm run dev
 Create a production build with `npm run build`, then preview it with
 `npm run preview`.
 
-## Contact form setup
+## Cloudflare Worker and contact form
 
-The homepage and Contact page send submissions to the Cloudflare Pages
-Function at `/api/contact`. Configure these variables in Cloudflare Pages for
-both production and preview deployments:
+`wrangler.jsonc` configures the Worker to serve the Vite `dist/` assets and
+route `/api/*` requests through `src/worker.js`. The homepage and Contact page
+submit to `/api/contact`, which sends messages using Resend.
 
-- `RESEND_API_KEY` — add this as a secret.
-- `RESEND_FROM_EMAIL` — an email address on a domain verified in Resend.
+Because this Worker uses static assets, its non-secret variables are
+configuration-managed rather than editable in the dashboard. Edit
+`RESEND_FROM_EMAIL` and `CONTACT_TO_EMAIL` under `vars` in `wrangler.jsonc`.
+The sender address must belong to a domain verified in Resend. The default
+recipient is the site's existing contact email.
 
-Submissions are delivered to `work.q2tecnologies@gmail.com`. Never expose the
-Resend key in frontend code or a `VITE_*` variable. The key shared in chat
-should be revoked and replaced before production use.
-
-For local Pages Functions testing, create an ignored `.dev.vars` file with
-those two variables, then run:
+The Resend API key must be stored as a Worker secret, not in `vars`, frontend
+code, or a `VITE_*` variable. The key shared in chat should be revoked and
+replaced before production use. Before deploying, change the Wrangler `name`
+to the exact name of the existing Cloudflare Worker if it is not `webnex`,
+then build and deploy:
 
 ```sh
 npm run build
-npx wrangler pages dev dist
+npx wrangler deploy
+npx wrangler secret put RESEND_API_KEY
+```
+
+For local testing, create an ignored `.dev.vars` file containing the
+`RESEND_API_KEY`, then run:
+
+```sh
+npm run build
+npx wrangler dev
 ```
