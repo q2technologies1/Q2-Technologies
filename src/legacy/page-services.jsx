@@ -71,9 +71,6 @@ export default function PagePageServices() {
         <h1 className={"title"}>
           {"Services"}
         </h1>
-        <p className={"services-page-hero-text"}>
-          {"Explore practical digital solutions for every stage of your business."}
-        </p>
         {" "}
       </div>
       {" "}
@@ -88,7 +85,7 @@ export default function PagePageServices() {
       <div className={"sec-title text-center"}>
         <span className={"sub-title"}>What we do</span>
         <h2>Digital services built around your business</h2>
-        <div className={"text"}>From websites and web app development to digital marketing and ongoing support, we help your business grow online.</div>
+        <div className={"text"}>From websites and apps for web and mobile to digital marketing, content creation, and AI automation, we help your business grow online.</div>
       </div>
       <div className={"row"}>
         {services.map((service, index) => (
@@ -103,7 +100,7 @@ export default function PagePageServices() {
               <div className={"content-box"}>
                 <h4 className={"title"}>{service.title}</h4>
                 <div className={"text"}>{service.summary}</div>
-                <a href={`/page-service-details?service=${service.slug}`} className={"view-more"}>
+                <a href={`/service-details?service=${service.slug}`} className={"view-more"}>
                   <i className={"fa fa-arrow-right"}></i>
                   {"Learn more"}
                 </a>

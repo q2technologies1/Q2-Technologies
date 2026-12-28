@@ -1,7 +1,105 @@
+import { useState } from "react";
 import { handleSearchSubmit } from "../siteSearch.js";
+import { services } from "../services.js";
 
 const orangeLogo = "/images/q2-logo-orange.webp";
 const whiteLogo = "/images/q2-technologies-white.webp";
+const navigationLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/services", label: "Services" },
+  { href: "/news-grid", label: "Blogs" },
+];
+
+const serviceMenuGroups = [
+  { title: "AI & Automation", slugs: ["ai-automation"] },
+  {
+    title: "Web & Mobile",
+    slugs: ["website-development", "web-application-development", "ecommerce-development"],
+  },
+  {
+    title: "Design & Growth",
+    slugs: ["ui-ux-design", "seo-digital-marketing", "content-creation"],
+  },
+  {
+    title: "Business Solutions",
+    slugs: ["erp-crm-software-development", "website-maintenance-support"],
+  },
+];
+
+function ServicesNavigationItem() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
+
+  return (
+    <li
+      className={`services-nav-item${isOpen ? " is-open" : ""}`}
+      onMouseEnter={() => setIsOpen(true)}
+      onMouseLeave={() => {
+        if (!hasFocus) setIsOpen(false);
+      }}
+      onFocus={() => {
+        setHasFocus(true);
+        setIsOpen(true);
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setHasFocus(false);
+          setIsOpen(false);
+        }
+      }}
+    >
+      <button
+        className={"services-nav-trigger"}
+        type={"button"}
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(true)}
+      >
+        {"Services"}
+        <i className={"fa-solid fa-angle-down services-nav-chevron"} aria-hidden={"true"}></i>
+      </button>
+      <div className={"services-mega-menu"}>
+        <div className={"services-mega-menu-header"}>
+          <h2>{"Our Services"}</h2>
+          <a
+            className={"services-all-link"}
+            href={"/services"}
+            onClick={() => {
+              setHasFocus(false);
+              setIsOpen(false);
+            }}
+          >
+            {"All Services"}
+            <i className={"fa-solid fa-arrow-right"} aria-hidden={"true"}></i>
+          </a>
+        </div>
+        <div className={"services-mega-menu-columns"}>
+          {serviceMenuGroups.map(({ title, slugs }) => (
+            <section className={"services-mega-menu-group"} key={title}>
+              <h3>{title}</h3>
+              <ul>
+                {services.filter((service) => slugs.includes(service.slug)).map((service) => (
+                  <li key={service.slug}>
+                    <a href={`/service-details?service=${service.slug}`}>{service.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </li>
+  );
+}
+
+function NavigationLinks({ includeServicesMenu = false } = {}) {
+  return navigationLinks.map(({ href, label }) => (
+    href === "/services" && includeServicesMenu
+      ? <ServicesNavigationItem key={href} />
+      : <li key={href}><a href={href}>{label}</a></li>
+  ));
+}
 
 export default function SiteHeader() {
   return (
@@ -93,11 +191,7 @@ export default function SiteHeader() {
             <nav className={"nav main-menu"}>
               {" "}
               <ul className={"navigation"}>
-                <li><a href={"/"}>Home</a></li>
-                <li><a href={"/about"}>About</a></li>
-                <li><a href={"/projects"}>Projects</a></li>
-                <li><a href={"/services"}>Services</a></li>
-                <li><a href={"/news-grid"}>Blogs</a></li>
+                <NavigationLinks includeServicesMenu={true} />
               </ul>
               {" "}
             </nav>
@@ -146,81 +240,29 @@ export default function SiteHeader() {
       <nav className={"menu-box"}>
         {" "}
         <div className={"upper-box"}>
-          {" "}
-          <div className={"nav-logo"}>
-            <a href={"/"} className={"site-brand"}>
-              <img className={"site-brand-mark"} src={whiteLogo} alt={""} />
-              <span className={"site-brand-name"}>Q2 Technologies</span>
-            </a>
-          </div>
-          {" "}
-          <div className={"close-btn"}>
+          <span className={"mobile-menu-title"}>{"Menu"}</span>
+          <button className={"close-btn"} type={"button"} aria-label={"Close menu"}>
             <i className={"icon fa fa-times"}></i>
-          </div>
-          {" "}
+          </button>
         </div>
         {" "}
         <ul className={"navigation clearfix"}>
-          {" "}
-          {" "}
+          <NavigationLinks />
         </ul>
         {" "}
-        <ul className={"contact-list-one"}>
-          {" "}
-          <li>
-            {" "}
-            {" "}
-            <div className={"contact-info-box"}>
-              {" "}
-              <i className={"icon lnr-icon-phone-handset"}></i>
-              {" "}
-              <span className={"title"}>
-                {"Call Now"}
-              </span>
-              {" "}
-              <a href={"tel:9206226635"}>
-                {"9206226635"}
-              </a>
-              {" "}
+        <div className={"mobile-menu-footer"}>
+          <div className={"mobile-menu-contact-details"}>
+            <a className={"mobile-menu-contact-item"} href={"tel:9206226635"}>
+              <i className={"fa-solid fa-phone"} aria-hidden={"true"}></i>
+              <span>{"9206226635"}</span>
+            </a>
+            <div className={"mobile-menu-contact-item"}>
+              <i className={"fa-solid fa-location-dot"} aria-hidden={"true"}></i>
+              <span>{"Sector 127, Mohali, India"}</span>
             </div>
-            {" "}
-          </li>
-          {" "}
-          <li>
-            {" "}
-            {" "}
-            <div className={"contact-info-box"}>
-              {" "}
-              <span className={"icon lnr-icon-envelope1"}></span>
-              {" "}
-              <span className={"title"}>
-                {"Send Email"}
-              </span>
-              {" "}
-              <a href={"mailto:work.q2tecnologies@gmail.com"}>
-                {"work.q2tecnologies@gmail.com"}
-              </a>
-              {" "}
-            </div>
-            {" "}
-          </li>
-          {" "}
-          <li>
-            {" "}
-            {" "}
-            <div className={"contact-info-box"}>
-              {" "}
-              <span className={"icon lnr-icon-clock"}></span>
-              {" "}
-              <span className={"title"}>
-                {"Send Email"}
-              </span>
-              {" Mon - Sat 8:00 - 6:30, Sunday - CLOSED "}
-            </div>
-            {" "}
-          </li>
-          {" "}
-        </ul>
+          </div>
+          <a className={"mobile-menu-contact-cta"} href={"/contact"}>{"Contact Us"}</a>
+        </div>
         {" "}
         <ul className={"social-links"}>
           {" "}
@@ -311,8 +353,7 @@ export default function SiteHeader() {
               <div className={"navbar-collapse show collapse clearfix"}>
                 {" "}
                 <ul className={"navigation clearfix"}>
-                  {" "}
-                  {" "}
+                  <NavigationLinks includeServicesMenu={true} />
                 </ul>
                 {" "}
               </div>

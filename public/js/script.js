@@ -74,11 +74,6 @@ var THEMEMASCOT = {};
 
 	//Mobile Nav Hide Show
 	if($('.mobile-menu').length){
-		
-		var mobileMenuContent = $('.main-header .main-menu .navigation').html();
-		
-		$('.mobile-menu .navigation').append(mobileMenuContent);
-		$('.sticky-header .navigation').append(mobileMenuContent);
 		$('.mobile-menu .close-btn').on('click', function() {
 			$('body').removeClass('mobile-menu-visible');
 		});

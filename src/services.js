@@ -2,17 +2,18 @@ export const services = [
   {
     slug: "website-development",
     title: "Website Development",
-    summary: "Fast, responsive websites tailored to your brand and business goals.",
-    overview: "We build accessible, responsive websites that clearly communicate your value and make it easy for customers to take action.",
-    approach: "From discovery and content structure to development, testing, and launch, we shape each website around your audience and business objectives.",
+    aliases: ["cms-headless-cms-development"],
+    summary: "Responsive business websites with flexible content management.",
+    overview: "We build accessible, responsive websites and CMS content platforms that clearly communicate your value and make it easy for customers to take action.",
+    approach: "From discovery and content structure to development, testing, and launch, we shape each website and CMS around your audience, publishing workflow, and business objectives.",
     highlights: [
       {
         title: "Responsive by design",
         text: "Layouts are crafted to work smoothly across mobile, tablet, and desktop screens."
       },
       {
-        title: "Built for performance",
-        text: "Clean implementation and thoughtful content structure help create a fast, reliable experience."
+        title: "Flexible content management",
+        text: "Give your team a clear way to publish and maintain website content, with headless CMS options when they fit the project."
       }
     ],
     faqs: [
@@ -21,8 +22,8 @@ export const services = [
         answer: "Yes. We design and test responsive layouts for mobile, tablet, and desktop breakpoints."
       },
       {
-        question: "Can I update the website after it launches?",
-        answer: "Yes. We can build in an easy-to-use content management system and show your team how to use it."
+        question: "Can my team update the website after launch?",
+        answer: "Yes. We can provide a content management system that fits your publishing needs and show your team how to use it."
       },
       {
         question: "Do you help with website launches?",
@@ -32,38 +33,39 @@ export const services = [
   },
   {
     slug: "web-application-development",
-    title: "Web App Development",
-    summary: "Custom web apps that streamline workflows and serve your customers.",
-    overview: "We develop secure, browser-based applications that bring your product idea or business process online.",
-    approach: "We map user needs and workflows first, then design, build, and test the application in clear, manageable stages.",
+    aliases: ["mobile-app-development"],
+    title: "Web & Mobile Apps",
+    summary: "Custom web and mobile apps that streamline workflows and serve your customers.",
+    overview: "We develop secure browser-based and mobile applications that bring your product idea or business process online.",
+    approach: "We map user needs and workflows first, then plan, design, build, and test web and mobile experiences in clear, manageable stages.",
     highlights: [
       {
-        title: "Purpose-built workflows",
-        text: "Create portals, dashboards, and tools that fit the way your customers and team work."
+        title: "Web and mobile experiences",
+        text: "Create portals, dashboards, and mobile apps that fit the way your customers and team work."
       },
       {
         title: "Ready to scale",
-        text: "Build a dependable foundation that can grow as your users, features, and data needs expand."
+        text: "Choose a suitable web, native, or cross-platform approach as your users, features, and data needs expand."
       }
     ],
     faqs: [
       {
-        question: "What kinds of web applications can you build?",
-        answer: "We build customer portals, internal dashboards, booking systems, workflow tools, and other browser-based products."
+        question: "What kinds of web and mobile apps can you build?",
+        answer: "We build customer portals, internal dashboards, booking systems, workflow tools, and mobile apps for customer and business needs."
       },
       {
-        question: "Can you connect the application to other systems?",
-        answer: "Yes. We can plan and implement integrations with suitable third-party services and business tools."
+        question: "Can you build mobile apps for iOS and Android?",
+        answer: "We can recommend a native or cross-platform approach based on your users, features, budget, and maintenance needs."
       },
       {
-        question: "Can you improve an application we already have?",
-        answer: "We can review an existing application, identify priorities, and plan improvements to its features or user experience."
+        question: "Can you connect apps to our existing systems?",
+        answer: "Yes. We can assess integration options for suitable third-party services and business tools."
       }
     ]
   },
   {
     slug: "erp-crm-software-development",
-    title: "ERP & CRM Software Development",
+    title: "ERP & CRM",
     summary: "Connected business systems to manage operations, customers, and growth.",
     overview: "We help connect the processes behind your business with ERP and CRM solutions shaped around your team.",
     approach: "We start by understanding your operations and customer lifecycle, then configure or develop software to make information easier to manage.",
@@ -93,39 +95,8 @@ export const services = [
     ]
   },
   {
-    slug: "cms-headless-cms-development",
-    title: "CMS & Headless CMS Development",
-    summary: "Flexible content platforms that make publishing and scaling easier.",
-    overview: "We implement content management systems that help your team publish, organize, and maintain digital content.",
-    approach: "We select an approach around your editorial workflow, content structure, technical needs, and the channels you plan to support.",
-    highlights: [
-      {
-        title: "Simpler publishing",
-        text: "Give editors a clear way to manage pages, media, and structured content."
-      },
-      {
-        title: "Flexible content delivery",
-        text: "A headless setup can deliver reusable content to websites and other digital experiences."
-      }
-    ],
-    faqs: [
-      {
-        question: "What is a headless CMS?",
-        answer: "A headless CMS manages content separately from the presentation layer and delivers it through APIs to one or more experiences."
-      },
-      {
-        question: "Can you move content from our current CMS?",
-        answer: "Yes. We can review your existing content and plan a migration that preserves useful structure and metadata."
-      },
-      {
-        question: "Can non-technical staff manage the content?",
-        answer: "Yes. We organize the CMS around your publishing workflow and can provide editor onboarding."
-      }
-    ]
-  },
-  {
     slug: "ecommerce-development",
-    title: "E-commerce Development",
+    title: "E-commerce",
     summary: "Secure, intuitive online stores built to turn visitors into customers.",
     overview: "We create online stores that make it easy for customers to discover products, complete purchases, and return.",
     approach: "We plan product information, shopping flows, payments, and integrations together so the storefront supports your operations as well as your customers.",
@@ -187,69 +158,39 @@ export const services = [
   },
   {
     slug: "seo-digital-marketing",
-    title: "SEO & Digital Marketing",
-    summary: "Search visibility and digital campaigns designed to attract qualified leads.",
-    overview: "We improve how your business is discovered online through practical search optimization and coordinated digital marketing.",
-    approach: "We review your goals, audience, website, and current visibility, then prioritize measurable improvements and relevant campaigns.",
+    aliases: ["meta-ads-management"],
+    title: "Digital Marketing",
+    summary: "SEO and paid social campaigns that help the right customers find your business.",
+    overview: "We grow your online reach with search engine optimization and Meta Ads campaigns across platforms such as Facebook and Instagram.",
+    approach: "We align your goals, audience, website, campaign creative, and measurement, then improve organic search and paid campaign performance over time.",
     highlights: [
       {
         title: "Search-ready foundations",
         text: "Improve technical and on-page signals that help search engines understand your website."
       },
       {
-        title: "Campaigns with a purpose",
-        text: "Align content and campaign activity with your audience, offers, and business objectives."
+        title: "Targeted paid campaigns",
+        text: "Plan and optimize Meta campaigns around relevant audiences, clear offers, and measurable outcomes."
       }
     ],
     faqs: [
       {
-        question: "What does SEO work include?",
-        answer: "Work can include technical reviews, on-page improvements, content recommendations, and ongoing performance monitoring."
+        question: "What is included in digital marketing?",
+        answer: "Depending on your goals, work can include SEO reviews, on-page improvements, content recommendations, paid social campaigns, and performance reporting."
       },
       {
-        question: "How soon will SEO results appear?",
-        answer: "Timing varies by competition, website condition, and the work involved. SEO is an ongoing effort rather than an instant result."
-      },
-      {
-        question: "Can you work with our existing marketing team?",
-        answer: "Yes. We can coordinate priorities, reporting, and implementation with your in-house team or other partners."
-      }
-    ]
-  },
-  {
-    slug: "meta-ads-management",
-    title: "Meta Ads Management",
-    summary: "Targeted Facebook and Instagram campaigns focused on measurable results.",
-    overview: "We plan and manage Meta advertising campaigns that connect your offer with the audiences you want to reach.",
-    approach: "We align campaign objectives, audience segments, creative, landing pages, and measurement before optimizing based on performance.",
-    highlights: [
-      {
-        title: "Audience-focused campaigns",
-        text: "Structure campaigns around clear goals and relevant audience groups."
-      },
-      {
-        title: "Ongoing optimization",
-        text: "Review results and refine creative, targeting, and budget allocation as campaigns run."
-      }
-    ],
-    faqs: [
-      {
-        question: "Which platforms are included?",
-        answer: "Campaigns can run across Facebook and Instagram placements managed through Meta Ads Manager."
-      },
-      {
-        question: "Do you create ad creative?",
-        answer: "We can plan and produce campaign creative and copy based on the scope and assets available."
+        question: "Can you manage Facebook and Instagram ads?",
+        answer: "Yes. We can plan and manage Meta campaigns, including audience selection, creative direction, and ongoing optimization."
       },
       {
         question: "How do you measure campaign performance?",
-        answer: "We agree on relevant metrics such as leads, purchases, or qualified visits and review them through campaign reporting."
+        answer: "We agree on relevant measures such as qualified visits, leads, or purchases and review results to guide improvements."
       }
     ]
   },
   {
     slug: "website-maintenance-support",
-    title: "Website Maintenance & Support",
+    title: "Website Support",
     summary: "Reliable updates, monitoring, and technical support to keep your site healthy.",
     overview: "We help keep your website secure, current, and dependable with ongoing maintenance and practical technical support.",
     approach: "Support can include routine updates, backups, uptime checks, troubleshooting, and a clear process for requesting changes.",
@@ -277,5 +218,72 @@ export const services = [
         answer: "Yes. We can agree on a recurring maintenance scope and a process for handling additional requests."
       }
     ]
+  },
+  {
+    slug: "content-creation",
+    title: "Content Creation",
+    summary: "Clear, on-brand content for websites, social media, and campaigns.",
+    overview: "We create useful written content that communicates your value, supports your brand voice, and gives your audience a clear next step.",
+    approach: "We learn about your audience and goals, plan content themes and formats, then draft and refine copy with your feedback.",
+    highlights: [
+      {
+        title: "Consistent brand voice",
+        text: "Keep website, social, and campaign messaging clear and recognizable across channels."
+      },
+      {
+        title: "Content with purpose",
+        text: "Shape web copy, articles, and social posts around useful information and specific audience needs."
+      }
+    ],
+    faqs: [
+      {
+        question: "What types of content can you create?",
+        answer: "Depending on the project, we can create website copy, blog articles, social media captions, and campaign content."
+      },
+      {
+        question: "Can you work with our existing brand guidelines?",
+        answer: "Yes. We use your brand guidance, audience, and preferred tone to shape consistent content."
+      },
+      {
+        question: "Can content be planned for SEO?",
+        answer: "Yes. We can structure relevant website and article content to support your search strategy without sacrificing clarity."
+      }
+    ]
+  },
+  {
+    slug: "ai-automation",
+    title: "AI Automation",
+    summary: "Practical AI and workflow automation for repetitive business tasks.",
+    overview: "We identify suitable ways to use AI and automation to reduce repetitive work and connect everyday business processes.",
+    approach: "We map the workflow, review available tools and data, and design an automation with clear checks and human oversight where needed.",
+    highlights: [
+      {
+        title: "Connected workflows",
+        text: "Reduce manual handoffs by connecting forms, business tools, and routine processes."
+      },
+      {
+        title: "Useful AI assistance",
+        text: "Apply AI to appropriate tasks such as organizing information, drafting responses, or helping teams find answers."
+      }
+    ],
+    faqs: [
+      {
+        question: "What business tasks can be automated?",
+        answer: "Suitable examples include routing enquiries, updating records, preparing summaries, and coordinating routine follow-ups."
+      },
+      {
+        question: "Can automation connect to our current tools?",
+        answer: "We first review your systems and integration options, then recommend an approach that fits your workflow."
+      },
+      {
+        question: "Will people stay in control of AI-assisted workflows?",
+        answer: "Yes. We can include review steps and clear handoffs so people remain involved where judgment or approval is important."
+      }
+    ]
   }
 ];
+
+export function getServiceBySlug(slug) {
+  return services.find((service) => service.slug === slug || service.aliases?.includes(slug))
+    ?? services[0];
+}

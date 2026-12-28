@@ -1,5 +1,6 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
+import IndustriesSection from "../components/IndustriesSection.jsx";
 import { projects } from "../projects.js";
 
 export const pageTitle = "Q2 Technologies - Web Development & Digital Marketing | Home Page 01";
@@ -460,12 +461,12 @@ export default function PageIndex() {
               {" "}
               <h4 className={"title"}>
                 <a href={"/service-details?service=seo-digital-marketing"}>
-                  {"SEO & Digital Marketing"}
+                  {"Digital Marketing"}
                 </a>
               </h4>
               {" "}
               <div className={"text"}>
-                {"Tailored solutions that combine strategy, thoughtful design, reliable technology, and ongoing support."}
+                {"Build search visibility and reach relevant audiences with coordinated SEO and paid campaigns."}
               </div>
               {" "}
               <a href={"/service-details?service=seo-digital-marketing"} className={"view-more"}>
@@ -502,12 +503,12 @@ export default function PageIndex() {
               {" "}
               <h4 className={"title"}>
                 <a href={"/service-details?service=web-application-development"}>
-                  {"Web App Development"}
+                  {"Web & Mobile Apps"}
                 </a>
               </h4>
               {" "}
               <div className={"text"}>
-                {"Tailored solutions that combine strategy, thoughtful design, reliable technology, and ongoing support."}
+                {"Build web and mobile apps that streamline workflows and serve your customers."}
               </div>
               {" "}
               <a href={"/service-details?service=web-application-development"} className={"view-more"}>
@@ -564,168 +565,17 @@ export default function PageIndex() {
         </div>
         {" "}
       </div>
-      {" "}
-    </div>
-    {" "}
-  </section>
-  {" "}
-  {" "}
-  {" "}
-  <section className={"faqs-section-two"}>
-    {" "}
-    <div className={"auto-container"}>
-      {" "}
-      <div className={"row"}>
-        {" "}
-        {" "}
-        <div className={"faq-column col-lg-6 wow fadeInRight"}>
-          {" "}
-          <div className={"inner-column"}>
-            {" "}
-            <div className={"sec-title-two light"}>
-              {" "}
-              <h2>
-                {"Need a "}
-                <br className={"d-none d-lg-block"} />
-                {"digital partner?"}
-              </h2>
-              {" "}
-            </div>
-            {" "}
-            <ul className={"accordion-box wow fadeInRight"}>
-              {" "}
-              {" "}
-              <li className={"accordion block active-block"}>
-                {" "}
-                <div className={"acc-btn active"}>
-                  {"Think ahead and boost your business ?\r\n                  "}
-                  <div className={"icon fa fa-plus"}></div>
-                  {" "}
-                </div>
-                {" "}
-                <div className={"acc-content current"}>
-                  {" "}
-                  <div className={"content"}>
-                    {" "}
-                    <div className={"text"}>
-                      {"We start by understanding your goals, then design and deliver the right digital solution for your business."}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                </div>
-                {" "}
-              </li>
-              {" "}
-              {" "}
-              <li className={"accordion block"}>
-                {" "}
-                <div className={"acc-btn"}>
-                  {"Need more leads or better results? Let’s build a smarter digital strategy."}
-                  <div className={"icon fa fa-plus"}></div>
-                  {" "}
-                </div>
-                {" "}
-                <div className={"acc-content"}>
-                  {" "}
-                  <div className={"content"}>
-                    {" "}
-                    <div className={"text"}>
-                      {"We start by understanding your goals, then design and deliver the right digital solution for your business."}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                </div>
-                {" "}
-              </li>
-              {" "}
-              {" "}
-              <li className={"accordion block"}>
-                {" "}
-                <div className={"acc-btn"}>
-                  {"How to turn visitors into contributors ?\r\n                  "}
-                  <div className={"icon fa fa-plus"}></div>
-                  {" "}
-                </div>
-                {" "}
-                <div className={"acc-content"}>
-                  {" "}
-                  <div className={"content"}>
-                    {" "}
-                    <div className={"text"}>
-                      {"We start by understanding your goals, then design and deliver the right digital solution for your business."}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                </div>
-                {" "}
-              </li>
-              {" "}
-              {" "}
-              <li className={"accordion block"}>
-                {" "}
-                <div className={"acc-btn"}>
-                  {"Which Services are Required to Build a Website?\r\n                  "}
-                  <div className={"icon fa fa-plus"}></div>
-                  {" "}
-                </div>
-                {" "}
-                <div className={"acc-content"}>
-                  {" "}
-                  <div className={"content"}>
-                    {" "}
-                    <div className={"text"}>
-                      {"We start by understanding your goals, then design and deliver the right digital solution for your business."}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                </div>
-                {" "}
-              </li>
-              {" "}
-            </ul>
-            {" "}
-          </div>
-          {" "}
-        </div>
-        {" "}
-        {" "}
-        <div className={"image-column col-lg-6"}>
-          {" "}
-          <div className={"inner-column"}>
-            {" "}
-            <div className={"image-box"}>
-              {" "}
-              <figure className={"image"}>
-                <img src={"images/resource/faq2-1.jpg"} alt={""} />
-              </figure>
-              {" "}
-              <div className={"exp-box"}>
-                {" "}
-                <figure className={"image"}>
-                  <img src={"images/resource/iconv2-1.png"} alt={""} />
-                </figure>
-                {" "}
-                <div className={"text"}>
-                  {"A trusted partner for web development and digital growth."}
-                </div>
-                {" "}
-              </div>
-              {" "}
-            </div>
-            {" "}
-          </div>
-          {" "}
-        </div>
-        {" "}
+      <div className={"home-services-all"}>
+        <a href={"/services"} className={"theme-btn"}>{"View All Services"}</a>
       </div>
       {" "}
     </div>
     {" "}
   </section>
+  {" "}
+  {" "}
+  {" "}
+  <IndustriesSection />
   {" "}
   {" "}
   {" "}
@@ -777,6 +627,9 @@ export default function PageIndex() {
           })}
         </div>
         {" "}
+      </div>
+      <div className={"home-projects-all"}>
+        <a href={"/projects"} className={"theme-btn"}>{"View All Projects"}</a>
       </div>
       {" "}
     </div>

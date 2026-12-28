@@ -1,5 +1,5 @@
 import { projects } from "./projects.js";
-import { services } from "./services.js";
+import { getServiceBySlug } from "./services.js";
 
 const siteName = "Q2 Technologies";
 const defaultImage = "/images/banner/banner-1.jpg";
@@ -7,9 +7,12 @@ const defaultImageAlt = "A team collaborating around a laptop";
 const defaultKeywords = [
   "website development",
   "web application development",
+  "mobile app development",
   "ERP and CRM software",
   "SEO",
   "digital marketing",
+  "content creation",
+  "AI automation",
   "Mohali",
   "India",
 ];
@@ -17,7 +20,7 @@ const defaultKeywords = [
 const homeMetadata = {
   title: "Website Development & Digital Marketing | Q2 Technologies",
   description:
-    "Q2 Technologies builds websites, web applications, and ERP and CRM software, and provides SEO and digital marketing services for growing businesses.",
+    "Q2 Technologies builds websites, web and mobile apps, and ERP and CRM software, and provides SEO and digital marketing services for growing businesses.",
   keywords: defaultKeywords,
   image: defaultImage,
   imageAlt: defaultImageAlt,
@@ -34,13 +37,16 @@ const metadataByPath = {
   "/services": {
     title: "Web Development & Digital Marketing Services | Q2 Technologies",
     description:
-      "Explore Q2 Technologies services, including website and web app development, ERP and CRM software, SEO, and digital marketing.",
+      "Explore Q2 Technologies services, including website development, web and mobile apps, ERP and CRM, digital marketing, content creation, and AI automation.",
     keywords: [
       "website development services",
       "web app development",
+      "mobile app development",
       "ERP CRM development",
       "SEO services",
       "digital marketing",
+      "content creation",
+      "AI automation",
     ],
   },
   "/projects": {
@@ -106,7 +112,7 @@ function resolvePageMetadata(pathname, search, page) {
 
   if (pathname === "/service-details") {
     const serviceSlug = new URLSearchParams(search).get("service");
-    const service = services.find((item) => item.slug === serviceSlug) || services[0];
+    const service = getServiceBySlug(serviceSlug);
     return {
       title: `${service.title} | ${siteName}`,
       description: service.summary,

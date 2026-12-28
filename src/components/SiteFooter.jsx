@@ -8,7 +8,8 @@ const footerServiceSlugs = [
   "web-application-development",
   "erp-crm-software-development",
   "seo-digital-marketing",
-  "meta-ads-management",
+  "content-creation",
+  "ai-automation",
 ];
 
 export default function SiteFooter() {

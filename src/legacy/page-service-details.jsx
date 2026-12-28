@@ -1,7 +1,7 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 
-import { services } from "../services.js";
+import { getServiceBySlug, services } from "../services.js";
 
 export const pageTitle = "Q2 Technologies | Service Details";
 export const pageDirection = "ltr";
@@ -37,7 +37,7 @@ export const pageScripts = [
 
 export default function PagePageServiceDetails() {
   const serviceSlug = new URLSearchParams(window.location.search).get("service");
-  const selectedService = services.find((service) => service.slug === serviceSlug) || services[0];
+  const selectedService = getServiceBySlug(serviceSlug);
 
   return (
     <>
@@ -105,7 +105,7 @@ export default function PagePageServiceDetails() {
                       key={service.slug}
                     >
                       <a
-                        href={`/page-service-details?service=${service.slug}`}
+                        href={`/service-details?service=${service.slug}`}
                         className={selectedService.slug === service.slug ? "current" : ""}
                       >
                         <i className={"fas fa-angle-right"}></i>
