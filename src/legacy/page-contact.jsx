@@ -32,7 +32,7 @@ export const pageScripts = [
 ];
 
 export default function PagePageContact() {
-  const { handleSubmit, status, isSubmitting, clearStatus } = useContactForm();
+  const { handleSubmit, status, isSubmitting } = useContactForm();
 
   return (
     <>
@@ -99,7 +99,7 @@ export default function PagePageContact() {
           </div>
           {" "}
           {" "}
-          <form id={"contact-page-form"} name={"contact_form"} className={""} onSubmit={handleSubmit} onReset={clearStatus}>
+          <form id={"contact-page-form"} name={"contact_form"} className={""} onSubmit={handleSubmit}>
             {" "}
             <div className={"row"}>
               {" "}
@@ -162,12 +162,6 @@ export default function PagePageContact() {
               <button type={"submit"} className={"theme-btn btn-style-one"} data-loading-text={"Please wait..."} disabled={isSubmitting}>
                 <span className={"btn-title"}>
                   {isSubmitting ? "Sending..." : "Send message"}
-                </span>
-              </button>
-              {" "}
-              <button type={"reset"} className={"theme-btn btn-style-one"}>
-                <span className={"btn-title"}>
-                  {"Reset"}
                 </span>
               </button>
               {" "}

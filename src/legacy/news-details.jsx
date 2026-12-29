@@ -167,20 +167,16 @@ export default function PageNewsDetails() {
               {" "}
               <div className={"blog-details__social-list"}>
                 {" "}
-                <a href={"/news-details"}>
-                  <i className={"fab fa-twitter"}></i>
+                <a href={"https://www.linkedin.com/company/q2technologies"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"LinkedIn"}>
+                  <i className={"fab fa-linkedin-in"}></i>
                 </a>
                 {" "}
-                <a href={"/news-details"}>
-                  <i className={"fab fa-facebook"}></i>
-                </a>
-                {" "}
-                <a href={"/news-details"}>
-                  <i className={"fab fa-pinterest-p"}></i>
-                </a>
-                {" "}
-                <a href={"/news-details"}>
+                <a href={"https://www.instagram.com/q2_technologies/"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"Instagram"}>
                   <i className={"fab fa-instagram"}></i>
+                </a>
+                {" "}
+                <a href={"https://www.youtube.com/@q2technologiesmohali"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"YouTube"}>
+                  <i className={"fab fa-youtube"}></i>
                 </a>
                 {" "}
               </div>

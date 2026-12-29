@@ -184,26 +184,20 @@ export default function SiteHeader() {
             <ul className={"social-list-one"}>
               {" "}
               <li>
-                <a href={"#"}>
-                  <i className={"fab fa-twitter"}></i>
+                <a href={"https://www.linkedin.com/company/q2technologies"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"LinkedIn"}>
+                  <i className={"fab fa-linkedin-in"}></i>
                 </a>
               </li>
               {" "}
               <li>
-                <a href={"#"}>
-                  <i className={"fab fa-facebook"}></i>
-                </a>
-              </li>
-              {" "}
-              <li>
-                <a href={"#"}>
-                  <i className={"fab fa-pinterest-p"}></i>
-                </a>
-              </li>
-              {" "}
-              <li>
-                <a href={"#"}>
+                <a href={"https://www.instagram.com/q2_technologies/"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"Instagram"}>
                   <i className={"fab fa-instagram"}></i>
+                </a>
+              </li>
+              {" "}
+              <li>
+                <a href={"https://www.youtube.com/@q2technologiesmohali"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"YouTube"}>
+                  <i className={"fab fa-youtube"}></i>
                 </a>
               </li>
               {" "}
@@ -317,26 +311,20 @@ export default function SiteHeader() {
         <ul className={"social-links"}>
           {" "}
           <li>
-            <a href={"#"}>
-              <i className={"fab fa-twitter"}></i>
+            <a href={"https://www.linkedin.com/company/q2technologies"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"LinkedIn"}>
+              <i className={"fab fa-linkedin-in"}></i>
             </a>
           </li>
           {" "}
           <li>
-            <a href={"#"}>
-              <i className={"fab fa-facebook-f"}></i>
-            </a>
-          </li>
-          {" "}
-          <li>
-            <a href={"#"}>
-              <i className={"fab fa-pinterest"}></i>
-            </a>
-          </li>
-          {" "}
-          <li>
-            <a href={"#"}>
+            <a href={"https://www.instagram.com/q2_technologies/"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"Instagram"}>
               <i className={"fab fa-instagram"}></i>
+            </a>
+          </li>
+          {" "}
+          <li>
+            <a href={"https://www.youtube.com/@q2technologiesmohali"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"YouTube"}>
+              <i className={"fab fa-youtube"}></i>
             </a>
           </li>
           {" "}

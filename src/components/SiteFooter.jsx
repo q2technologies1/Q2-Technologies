@@ -31,10 +31,9 @@ export default function SiteFooter() {
                     {"We create clear, reliable digital experiences for businesses ready to grow."}
                   </div>
                   <ul className={"social-icon-two"}>
-                    <li><a href={"#"} aria-label={"Facebook"}><i className={"fab fa-facebook-f"}></i></a></li>
-                    <li><a href={"#"} aria-label={"Twitter"}><i className={"fab fa-twitter"}></i></a></li>
-                    <li><a href={"#"} aria-label={"Instagram"}><i className={"fab fa-instagram"}></i></a></li>
-                    <li><a href={"#"} aria-label={"Pinterest"}><i className={"fab fa-pinterest-p"}></i></a></li>
+                    <li><a href={"https://www.linkedin.com/company/q2technologies"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"LinkedIn"}><i className={"fab fa-linkedin-in"}></i></a></li>
+                    <li><a href={"https://www.instagram.com/q2_technologies/"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"Instagram"}><i className={"fab fa-instagram"}></i></a></li>
+                    <li><a href={"https://www.youtube.com/@q2technologiesmohali"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"YouTube"}><i className={"fab fa-youtube"}></i></a></li>
                   </ul>
                 </div>
               </div>
