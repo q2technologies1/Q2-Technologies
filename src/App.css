@@ -6,6 +6,11 @@
   display: none !important;
 }
 
+.legacy-page .main-header.header-style-three.v1 .sticky-header .main-menu .navigation > li > a,
+.legacy-page .main-header.header-style-three.v1 .sticky-header .main-menu .navigation > li > button {
+  text-transform: uppercase;
+}
+
 @media (min-width: 992px) {
   .legacy-page .main-header.header-style-three.v1 .header-lower .main-box {
     justify-content: space-between;
