@@ -1,8 +1,8 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
-import { handleEmailFormSubmit } from "../contactForm.js";
+import { blogPosts, getBlogBySlug, getBlogHref } from "../blogPosts.js";
 
-export const pageTitle = "Q2 Technologies | Blog Article";
+export const pageTitle = "Technology & AI Articles | Q2 Technologies";
 export const pageDirection = "ltr";
 export const bodyClassName = "";
 export const htmlClassName = "";
@@ -35,635 +35,143 @@ export const pageScripts = [
 ];
 
 export default function PageNewsDetails() {
+  const pathSegments = window.location.pathname.split("/").filter(Boolean);
+  const articleSlug = pathSegments[0] === "blogs"
+    ? pathSegments[1]
+    : new URLSearchParams(window.location.search).get("article");
+  const post = getBlogBySlug(articleSlug) || blogPosts[0];
+  const postIndex = blogPosts.findIndex((item) => item.slug === post.slug);
+  const previousPost = blogPosts[(postIndex + blogPosts.length - 1) % blogPosts.length];
+  const nextPost = blogPosts[(postIndex + 1) % blogPosts.length];
+  const relatedPosts = blogPosts.filter((item) => item.slug !== post.slug).slice(0, 3);
+
   return (
     <>
-      {" "}
       <div className={"preloader"}></div>
-      {" "}
       <div className={"page-wrapper"}>
-  {" "}
-  {" "}
-  <SiteHeader />
-  {" "}
-  {" "}
-  {" "}
-  <section className={"page-title"} style={{ "backgroundImage": "url(images/background/page-title.jpg)" }}>
-    {" "}
-    <div className={"auto-container"}>
-      {" "}
-      <div className={"title-outer text-center"}>
-        {" "}
-        <ul className={"page-breadcrumb"}>
-          {" "}
-          <li>
-            <a href={"/"}>
-              {"Home"}
-            </a>
-          </li>
-          {" "}
-          <li>
-            {"Blogs"}
-          </li>
-          {" "}
-        </ul>
-        {" "}
-        <h1 className={"title"}>
-          {"Blog Article"}
-        </h1>
-        {" "}
-      </div>
-      {" "}
-    </div>
-    {" "}
-  </section>
-  {" "}
-  {" "}
-  {" "}
-  <section className={"blog-details"}>
-    {" "}
-    <div className={"container"}>
-      {" "}
-      <div className={"row"}>
-        {" "}
-        <div className={"col-xl-8 col-lg-7"}>
-          {" "}
-          <div className={"blog-details__left"}>
-            {" "}
-            <div className={"blog-details__img"}>
-              {" "}
-              <img src={"images/resource/news-details.jpg"} alt={""} />
-              {" "}
-              <div className={"blog-details__date"}>
-                {" "}
-                <span className={"day"}>
-                  {"28"}
-                </span>
-                {" "}
-                <span className={"month"}>
-                  {"Aug"}
-                </span>
-                {" "}
-              </div>
-              {" "}
-            </div>
-            {" "}
-            <div className={"blog-details__content"}>
-              {" "}
-              <ul className={"list-unstyled blog-details__meta"}>
-                {" "}
-                <li>
-                  <a href={"/news-details"}>
-                    <i className={"fas fa-user-circle"}></i>
-                    {" Admin"}
-                  </a>
-                  {" "}
-                </li>
-                {" "}
-                <li>
-                  <a href={"/news-details"}>
-                    <i className={"fas fa-comments"}></i>
-                    {" 02\r\n\t\t\t\t\t\t\t\t\t\t\tComments"}
-                  </a>
-                  {" "}
-                </li>
-                {" "}
+        <SiteHeader />
+        <section className={"page-title"} style={{ backgroundImage: "url(images/background/page-title.jpg)" }}>
+          <div className={"auto-container"}>
+            <div className={"title-outer text-center"}>
+              <ul className={"page-breadcrumb"}>
+                <li><a href={"/"}>{"Home"}</a></li>
+                <li><a href={"/news-grid"}>{"Blogs"}</a></li>
+                <li>{post.category}</li>
               </ul>
-              {" "}
-              <h3 className={"blog-details__title"}>
-                {"Delivering the best web design agency"}
-              </h3>
-              {" "}
-              <p className={"blog-details__text-2"}>
-                {"Mauris non dignissim purus, ac commodo diam. Donec sit\r\n\t\t\t\t\t\t\t\t\tamet lacinia nulla. Aliquam quis purus in justo pulvinar tempor. Aliquam tellus\r\n\t\t\t\t\t\t\t\t\tnulla, sollicitudin at euismod nec, feugiat at nisi. Quisque vitae odio nec lacus\r\n\t\t\t\t\t\t\t\t\tinterdum tempus. Phasellus a rhoncus erat. Vivamus vel eros vitae est aliquet\r\n\t\t\t\t\t\t\t\t\tpellentesque vitae et nunc. Sed vitae leo vitae nisl pellentesque semper.\r\n\t\t\t\t\t\t\t\t"}
-              </p>
-              {" "}
-              <p className={"blog-details__text-2"}>
-                {"Mauris non dignissim purus, ac commodo diam. Donec sit\r\n\t\t\t\t\t\t\t\t\tamet lacinia nulla. Aliquam quis purus in justo pulvinar tempor. Aliquam tellus\r\n\t\t\t\t\t\t\t\t\tnulla, sollicitudin at euismod nec, feugiat at nisi. Quisque vitae odio nec lacus\r\n\t\t\t\t\t\t\t\t\tinterdum tempus. Phasellus a rhoncus erat. Vivamus vel eros vitae est aliquet\r\n\t\t\t\t\t\t\t\t\tpellentesque vitae et nunc. Sed vitae leo vitae nisl pellentesque semper.\r\n\t\t\t\t\t\t\t\t"}
-              </p>
-              {" "}
-              <p className={"blog-details__text-2"}>
-                {"Mauris non dignissim purus, ac commodo diam. Donec sit\r\n\t\t\t\t\t\t\t\t\tamet lacinia nulla. Aliquam quis purus in justo pulvinar tempor. Aliquam tellus\r\n\t\t\t\t\t\t\t\t\tnulla, sollicitudin at euismod nec, feugiat at nisi. Quisque vitae odio nec lacus\r\n\t\t\t\t\t\t\t\t\tinterdum tempus. Phasellus a rhoncus erat. Vivamus vel eros vitae est aliquet\r\n\t\t\t\t\t\t\t\t\tpellentesque vitae et nunc. Sed vitae leo vitae nisl pellentesque semper.\r\n\t\t\t\t\t\t\t\t"}
-              </p>
-              {" "}
+              <h1 className={"title"}>{post.title}</h1>
             </div>
-            {" "}
-            <div className={"blog-details__bottom"}>
-              {" "}
-              <p className={"blog-details__tags"}>
-                {" "}
-                <span>
-                  {"Tags"}
-                </span>
-                {" "}
-                <a href={"/news-details"}>
-                  {"Business"}
-                </a>
-                {" "}
-                <a href={"/news-details"}>
-                  {"Agency"}
-                </a>
-                {" "}
-              </p>
-              {" "}
-              <div className={"blog-details__social-list"}>
-                {" "}
-                <a href={"https://www.linkedin.com/company/q2technologies"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"LinkedIn"}>
-                  <i className={"fab fa-linkedin-in"}></i>
-                </a>
-                {" "}
-                <a href={"https://www.instagram.com/q2_technologies/"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"Instagram"}>
-                  <i className={"fab fa-instagram"}></i>
-                </a>
-                {" "}
-                <a href={"https://www.youtube.com/@q2technologiesmohali"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"YouTube"}>
-                  <i className={"fab fa-youtube"}></i>
-                </a>
-                {" "}
-              </div>
-              {" "}
-            </div>
-            {" "}
-            <div className={"nav-links"}>
-              {" "}
-              <div className={"prev"}>
-                {" "}
-                <a href={"/news-details"} rel={"prev"}>
-                  {"Bring to the table win-win survival strategies"}
-                </a>
-                {" "}
-              </div>
-              {" "}
-              <div className={"next"}>
-                {" "}
-                <a href={"/news-details"} rel={"next"}>
-                  {"How to lead a healthy & well-balanced life"}
-                </a>
-                {" "}
-              </div>
-              {" "}
-            </div>
-            {" "}
-            <div className={"comment-one"}>
-              {" "}
-              <h3 className={"comment-one__title"}>
-                {"2 Comments"}
-              </h3>
-              {" "}
-              <div className={"comment-one__single"}>
-                {" "}
-                <div className={"comment-one__image"}>
-                  {" "}
-                  <img src={"images/resource/testi2-1.png"} alt={""} />
-                  {" "}
-                </div>
-                {" "}
-                <div className={"comment-one__content"}>
-                  {" "}
-                  <h3>
-                    {"Kevin Martin"}
-                  </h3>
-                  {" "}
-                  <p>
-                    {"Mauris non dignissim purus, ac commodo diam. Donec sit amet lacinia nulla.\r\n\t\t\t\t\t\t\t\t\t\t\tAliquam quis purus in justo pulvinar tempor. Aliquam tellus nulla,\r\n\t\t\t\t\t\t\t\t\t\t\tsollicitudin at euismod.\r\n\t\t\t\t\t\t\t\t\t\t"}
-                  </p>
-                  {" "}
-                  <a href={"/news-details"} className={"comment-one__btn"}>
-                    <span className={"btn-title"}>
-                      {"Reply"}
-                    </span>
-                  </a>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              <div className={"comment-one__single"}>
-                {" "}
-                <div className={"comment-one__image"}>
-                  {" "}
-                  <img src={"images/resource/testi2-2.png"} alt={""} />
-                  {" "}
-                </div>
-                {" "}
-                <div className={"comment-one__content"}>
-                  {" "}
-                  <h3>
-                    {"Sarah Albert"}
-                  </h3>
-                  {" "}
-                  <p>
-                    {"Mauris non dignissim purus, ac commodo diam. Donec sit amet lacinia nulla.\r\n\t\t\t\t\t\t\t\t\t\t\tAliquam quis purus in justo pulvinar tempor. Aliquam tellus nulla,\r\n\t\t\t\t\t\t\t\t\t\t\tsollicitudin at euismod.\r\n\t\t\t\t\t\t\t\t\t\t"}
-                  </p>
-                  {" "}
-                  <a href={"/news-details"} className={"comment-one__btn"}>
-                    <span className={"btn-title"}>
-                      {"Reply"}
-                    </span>
-                  </a>
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              <div className={"comment-form"}>
-                {" "}
-                <h3 className={"comment-form__title"}>
-                  {"Leave a Comment"}
-                </h3>
-                {" "}
-                <form id={"mailto-contact-form"} name={"contact_form"} className={""} onSubmit={handleEmailFormSubmit}>
-                  {" "}
-                  <div className={"row"}>
-                    {" "}
-                    <div className={"col-sm-6"}>
-                      {" "}
-                      <div className={"mb-3"}>
-                        {" "}
-                        <input name={"form_name"} className={"form-control"} type={"text"} placeholder={"Enter Name"} />
-                        {" "}
-                      </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <div className={"col-sm-6"}>
-                      {" "}
-                      <div className={"mb-3"}>
-                        {" "}
-                        <input name={"form_email"} className={"form-control required email"} type={"email"} placeholder={"Enter Email"} required={true} />
-                        {" "}
-                      </div>
-                      {" "}
-                    </div>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className={"mb-3"}>
-                    {" "}
-                    <textarea name={"form_message"} className={"form-control required"} rows={"5"} placeholder={"Enter Message"} required={true}></textarea>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className={"mb-3"}>
-                    {" "}
-                    <input name={"form_botcheck"} className={"form-control"} type={"hidden"} defaultValue={""} />
-                    {" "}
-                    <button type={"submit"} className={"theme-btn btn-style-one"} data-loading-text={"Please wait..."}>
-                      <span className={"btn-title"}>
-                        {"Submit Comment"}
-                      </span>
-                    </button>
-                    {" "}
-                  </div>
-                  {" "}
-                </form>
-                {" "}
-              </div>
-              {" "}
-            </div>
-            {" "}
           </div>
-          {" "}
-        </div>
-        {" "}
-        <div className={"col-xl-4 col-lg-5"}>
-          {" "}
-          <div className={"sidebar"}>
-            {" "}
-            <div className={"sidebar__single sidebar__search"}>
-              {" "}
-              <form action={"#"} className={"sidebar__search-form"}>
-                {" "}
-                <input type={"search"} placeholder={"Search here"} />
-                {" "}
-                <button type={"submit"}>
-                  <i className={"lnr-icon-search"}></i>
-                </button>
-                {" "}
-              </form>
-              {" "}
-            </div>
-            {" "}
-            <div className={"sidebar__single sidebar__post"}>
-              {" "}
-              <h3 className={"sidebar__title"}>
-                {"Latest Posts"}
-              </h3>
-              {" "}
-              <ul className={"sidebar__post-list list-unstyled"}>
-                {" "}
-                <li>
-                  {" "}
-                  <div className={"sidebar__post-image"}>
-                    {" "}
-                    <img src={"images/resource/news1-1.jpg"} alt={""} />
-                    {" "}
+        </section>
+        <section className={"blog-details"}>
+          <div className={"container"}>
+            <div className={"row"}>
+              <div className={"col-xl-8 col-lg-7"}>
+                <article className={"blog-details__left"}>
+                  <div className={"blog-details__img"}>
+                    <img src={post.image} alt={post.imageAlt} />
+                    <div className={"blog-details__date"}>
+                      <span className={"day"}>{"Q2"}</span>
+                      <span className={"month"}>{"Guide"}</span>
+                    </div>
                   </div>
-                  {" "}
-                  <div className={"sidebar__post-content"}>
-                    {" "}
-                    <h3>
-                      {" "}
-                      <span className={"sidebar__post-content-meta"}>
-                        <i className={"fas fa-user-circle"}></i>
-                        {"Admin"}
-                      </span>
-                      {" "}
-                      <a href={"/news-details"}>
-                        {"Top crypto exchange influencers"}
+                  <div className={"blog-details__content"}>
+                    <ul className={"list-unstyled blog-details__meta"}>
+                      <li>
+                        <span>
+                          <i className={"fas fa-user-circle"} aria-hidden={"true"}></i>
+                          {" Q2 Technologies"}
+                        </span>
+                      </li>
+                      <li>
+                        <span>
+                          <i className={"fas fa-book-open"} aria-hidden={"true"}></i>
+                          {` ${post.category}`}
+                        </span>
+                      </li>
+                    </ul>
+                    <h2 className={"blog-details__title"}>{post.title}</h2>
+                    <p className={"blog-details__text-2"}>{post.excerpt}</p>
+                    {post.sections.map((section) => (
+                      <section className={"blog-article-section"} key={section.heading}>
+                        <h3 className={"blog-article-heading"}>{section.heading}</h3>
+                        {section.paragraphs.map((paragraph) => (
+                          <p className={"blog-details__text-2"} key={paragraph}>{paragraph}</p>
+                        ))}
+                      </section>
+                    ))}
+                  </div>
+                  <div className={"blog-details__bottom"}>
+                    <div className={"blog-details__tags"}>
+                      <span>{"Topics"}</span>
+                      {post.keywords.map((keyword) => (
+                        <span className={"blog-keyword-tag"} key={keyword}>{keyword}</span>
+                      ))}
+                    </div>
+                    <div className={"blog-details__social-list"}>
+                      <a href={"https://www.linkedin.com/company/q2technologies"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"LinkedIn"}>
+                        <i className={"fab fa-linkedin-in"}></i>
                       </a>
-                      {" "}
-                    </h3>
-                    {" "}
-                  </div>
-                  {" "}
-                </li>
-                {" "}
-                <li>
-                  {" "}
-                  <div className={"sidebar__post-image"}>
-                    {" "}
-                    <img src={"images/resource/news1-2.jpg"} alt={""} />
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className={"sidebar__post-content"}>
-                    {" "}
-                    <h3>
-                      {" "}
-                      <span className={"sidebar__post-content-meta"}>
-                        <i className={"fas fa-user-circle"}></i>
-                        {"Admin"}
-                      </span>
-                      {" "}
-                      <a href={"/news-details"}>
-                        {"Necessity may give us best virtual court"}
+                      <a href={"https://www.instagram.com/q2_technologies/"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"Instagram"}>
+                        <i className={"fab fa-instagram"}></i>
                       </a>
-                      {" "}
-                    </h3>
-                    {" "}
-                  </div>
-                  {" "}
-                </li>
-                {" "}
-                <li>
-                  {" "}
-                  <div className={"sidebar__post-image"}>
-                    {" "}
-                    <img src={"images/resource/news1-3.jpg"} alt={""} />
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className={"sidebar__post-content"}>
-                    {" "}
-                    <h3>
-                      {" "}
-                      <span className={"sidebar__post-content-meta"}>
-                        <i className={"fas fa-user-circle"}></i>
-                        {"Admin"}
-                      </span>
-                      {" "}
-                      <a href={"/news-details"}>
-                        {"You should know about business plan"}
+                      <a href={"https://www.youtube.com/@q2technologiesmohali"} target={"_blank"} rel={"noopener noreferrer"} aria-label={"YouTube"}>
+                        <i className={"fab fa-youtube"}></i>
                       </a>
-                      {" "}
-                    </h3>
-                    {" "}
+                    </div>
                   </div>
-                  {" "}
-                </li>
-                {" "}
-              </ul>
-              {" "}
-            </div>
-            {" "}
-            <div className={"sidebar__single sidebar__category"}>
-              {" "}
-              <h3 className={"sidebar__title"}>
-                {"Categories"}
-              </h3>
-              {" "}
-              <ul className={"sidebar__category-list list-unstyled"}>
-                {" "}
-                <li>
-                  <a href={"/news-details"}>
-                    {"Business"}
-                    <span className={"icon-right-arrow"}></span>
-                  </a>
-                  {" "}
-                </li>
-                {" "}
-                <li className={"active"}>
-                  <a href={"/news-details"}>
-                    {"Digital Agency"}
-                    <span className={"icon-right-arrow"}></span>
-                  </a>
-                </li>
-                {" "}
-                <li>
-                  <a href={"/news-details"}>
-                    {"Introductions"}
-                    <span className={"icon-right-arrow"}></span>
-                  </a>
-                  {" "}
-                </li>
-                {" "}
-                <li>
-                  <a href={"/news-details"}>
-                    {"Digital tools that help businesses grow"}
-                    <span className={"icon-right-arrow"}></span>
-                  </a>
-                  {" "}
-                </li>
-                {" "}
-                <li>
-                  <a href={"/news-details"}>
-                    {"Parallax Effects"}
-                    <span className={"icon-right-arrow"}></span>
-                  </a>
-                  {" "}
-                </li>
-                {" "}
-                <li>
-                  <a href={"/news-details"}>
-                    {"Web Development"}
-                    <span className={"icon-right-arrow"}></span>
-                  </a>
-                  {" "}
-                </li>
-                {" "}
-              </ul>
-              {" "}
-            </div>
-            {" "}
-            <div className={"sidebar__single sidebar__tags"}>
-              {" "}
-              <h3 className={"sidebar__title"}>
-                {"Tags"}
-              </h3>
-              {" "}
-              <div className={"sidebar__tags-list"}>
-                {" "}
-                <a href={"#"}>
-                  {"Consulting"}
-                </a>
-                {" "}
-                <a href={"#"}>
-                  {"Agency"}
-                </a>
-                {" "}
-                <a href={"#"}>
-                  {"Business"}
-                </a>
-                {" "}
-                <a href={"#"}>
-                  {"Digital"}
-                </a>
-                {" "}
-                <a href={"#"}>
-                  {"Experience"}
-                </a>
-                {" "}
-                <a href={"#"}>
-                  {"Technology"}
-                </a>
-                {" "}
+                  <nav className={"nav-links"} aria-label={"More articles"}>
+                    <div className={"prev"}>
+                      <a href={getBlogHref(previousPost.slug)} rel={"prev"}>{previousPost.title}</a>
+                    </div>
+                    <div className={"next"}>
+                      <a href={getBlogHref(nextPost.slug)} rel={"next"}>{nextPost.title}</a>
+                    </div>
+                  </nav>
+                </article>
               </div>
-              {" "}
+              <aside className={"col-xl-4 col-lg-5"}>
+                <div className={"sidebar"}>
+                  <div className={"sidebar__single sidebar__post"}>
+                    <h3 className={"sidebar__title"}>{"More Technology Insights"}</h3>
+                    <ul className={"sidebar__post-list list-unstyled"}>
+                      {relatedPosts.map((relatedPost) => (
+                        <li key={relatedPost.slug}>
+                          <div className={"sidebar__post-image"}>
+                            <img src={relatedPost.image} alt={relatedPost.imageAlt} />
+                          </div>
+                          <div className={"sidebar__post-content"}>
+                            <h3>
+                              <span className={"sidebar__post-content-meta"}>
+                                <i className={"fas fa-user-circle"} aria-hidden={"true"}></i>
+                                {" Q2 Technologies"}
+                              </span>
+                              <a href={getBlogHref(relatedPost.slug)}>{relatedPost.title}</a>
+                            </h3>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className={"sidebar__single sidebar__category"}>
+                    <h3 className={"sidebar__title"}>{"Explore Topics"}</h3>
+                    <ul className={"sidebar__category-list list-unstyled"}>
+                      {Array.from(new Set(blogPosts.map((item) => item.category))).map((category) => (
+                        <li key={category}>
+                          <a href={"/news-grid"}>
+                            {category}
+                            <span className={"icon-right-arrow"}></span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </aside>
             </div>
-            {" "}
-            <div className={"sidebar__single sidebar__comments"}>
-              {" "}
-              <h3 className={"sidebar__title"}>
-                {"Recent Comments"}
-              </h3>
-              {" "}
-              <ul className={"sidebar__comments-list list-unstyled"}>
-                {" "}
-                <li>
-                  {" "}
-                  <div className={"sidebar__comments-icon"}>
-                    {" "}
-                    <i className={"fas fa-comments"}></i>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className={"sidebar__comments-text-box"}>
-                    {" "}
-                    <p>
-                      {"A wordpress commenter on "}
-                      <br />
-                      {"\r\n\t\t\t\t\t\t\t\t\t\t\t\tlaunch new mobile app\r\n\t\t\t\t\t\t\t\t\t\t\t"}
-                    </p>
-                    {" "}
-                  </div>
-                  {" "}
-                </li>
-                {" "}
-                <li>
-                  {" "}
-                  <div className={"sidebar__comments-icon"}>
-                    {" "}
-                    <i className={"fas fa-comments"}></i>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className={"sidebar__comments-text-box"}>
-                    {" "}
-                    <p>
-                      {" "}
-                      <span>
-                        {"John Doe"}
-                      </span>
-                      {" on template:"}
-                    </p>
-                    {" "}
-                    <h5>
-                      {"comments"}
-                    </h5>
-                    {" "}
-                  </div>
-                  {" "}
-                </li>
-                {" "}
-                <li>
-                  {" "}
-                  <div className={"sidebar__comments-icon"}>
-                    {" "}
-                    <i className={"fas fa-comments"}></i>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className={"sidebar__comments-text-box"}>
-                    {" "}
-                    <p>
-                      {"A wordpress commenter on "}
-                      <br />
-                      {"\r\n\t\t\t\t\t\t\t\t\t\t\t\tlaunch new mobile app\r\n\t\t\t\t\t\t\t\t\t\t\t"}
-                    </p>
-                    {" "}
-                  </div>
-                  {" "}
-                </li>
-                {" "}
-                <li>
-                  {" "}
-                  <div className={"sidebar__comments-icon"}>
-                    {" "}
-                    <i className={"fas fa-comments"}></i>
-                    {" "}
-                  </div>
-                  {" "}
-                  <div className={"sidebar__comments-text-box"}>
-                    {" "}
-                    <p>
-                      {" "}
-                      <span>
-                        {"John Doe"}
-                      </span>
-                      {" on template:"}
-                    </p>
-                    {" "}
-                    <h5>
-                      {"comments"}
-                    </h5>
-                    {" "}
-                  </div>
-                  {" "}
-                </li>
-                {" "}
-              </ul>
-              {" "}
-            </div>
-            {" "}
           </div>
-          {" "}
-        </div>
-        {" "}
+        </section>
+        <SiteFooter />
       </div>
-      {" "}
-    </div>
-    {" "}
-  </section>
-  {" "}
-  {" "}
-  {" "}
-  <SiteFooter />
-  {" "}
-  {" "}
-</div>
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
-      {" "}
     </>
   );
 }

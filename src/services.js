@@ -280,6 +280,37 @@ export const services = [
         answer: "Yes. We can include review steps and clear handoffs so people remain involved where judgment or approval is important."
       }
     ]
+  },
+  {
+    slug: "rag-bot",
+    title: "RAG Bot",
+    summary: "AI assistants that find relevant information in your business knowledge sources.",
+    overview: "We build retrieval-augmented generation (RAG) bots that retrieve relevant information from your approved content and use it to help answer user questions.",
+    approach: "We review your knowledge sources and user needs, then design retrieval, response, and review flows with appropriate access controls and clear expectations for answers.",
+    highlights: [
+      {
+        title: "Answers grounded in your content",
+        text: "Connect an assistant to selected documents and knowledge sources so responses can draw on relevant business information."
+      },
+      {
+        title: "Designed for your workflow",
+        text: "Make the bot available in suitable customer or internal channels, with options for escalation when a question needs human help."
+      }
+    ],
+    faqs: [
+      {
+        question: "What is a RAG bot?",
+        answer: "A RAG bot retrieves relevant information from a knowledge source and uses it to help generate a response to a question."
+      },
+      {
+        question: "Can a RAG bot use our existing documents?",
+        answer: "We can assess suitable documents and data sources, then plan how they can be prepared, indexed, and kept up to date."
+      },
+      {
+        question: "Can users be directed to a person when needed?",
+        answer: "Yes. We can include escalation paths for questions that need human review or fall outside the bot's available information."
+      }
+    ]
   }
 ];
 

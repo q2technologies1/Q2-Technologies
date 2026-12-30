@@ -1,6 +1,7 @@
 import { projects } from "./projects.js";
 import { services } from "./services.js";
 import { navigateTo } from "./navigation.js";
+import { blogPosts, getBlogHref } from "./blogPosts.js";
 
 const searchablePages = [
   { title: "Home", href: "/", keywords: "homepage main Q2 Technologies" },
@@ -10,7 +11,11 @@ const searchablePages = [
   { title: "Services", href: "/services", keywords: "solutions what we do" },
   { title: "Contact", href: "/contact", keywords: "contact us email phone location" },
   { title: "Blogs", href: "/news-grid", keywords: "blog articles news" },
-  { title: "Blog Article", href: "/news-details", keywords: "news post" },
+  ...blogPosts.map((post) => ({
+    title: post.title,
+    href: getBlogHref(post.slug),
+    keywords: `${post.keywords.join(" ")} ${post.excerpt}`,
+  })),
   { title: "Privacy Policy", href: "/privacy-policy", keywords: "privacy data" },
   { title: "Terms and Conditions", href: "/terms-and-conditions", keywords: "terms legal conditions" },
   ...services.map((service) => ({

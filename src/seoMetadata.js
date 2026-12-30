@@ -1,5 +1,6 @@
 import { projects } from "./projects.js";
 import { getServiceBySlug } from "./services.js";
+import { blogPosts, getBlogBySlug } from "./blogPosts.js";
 
 const siteName = "Q2 Technologies";
 const defaultImage = "/images/banner/banner-1.jpg";
@@ -8,19 +9,25 @@ const defaultKeywords = [
   "website development",
   "web application development",
   "mobile app development",
+  "web development in Mohali",
+  "web development in Chandigarh",
+  "best development company in Mohali",
+  "best development company in Chandigarh",
   "ERP and CRM software",
   "SEO",
   "digital marketing",
   "content creation",
   "AI automation",
+  "RAG bot development",
   "Mohali",
+  "Chandigarh",
   "India",
 ];
 
 const homeMetadata = {
-  title: "Website Development & Digital Marketing | Q2 Technologies",
+  title: "Web Development in Mohali & AI Solutions | Q2 Technologies",
   description:
-    "Q2 Technologies builds websites, web and mobile apps, and ERP and CRM software, and provides SEO and digital marketing services for growing businesses.",
+    "Q2 Technologies provides web development in Mohali and Chandigarh, AI solutions, web and mobile apps, ERP and CRM software, SEO, and digital marketing for growing businesses.",
   keywords: defaultKeywords,
   image: defaultImage,
   imageAlt: defaultImageAlt,
@@ -41,9 +48,9 @@ const metadataByPath = {
     keywords: ["careers at Q2 Technologies", "digital careers", "web development jobs", "Mohali"],
   },
   "/services": {
-    title: "Web Development & Digital Marketing Services | Q2 Technologies",
+    title: "Web, AI & Software Development Services | Q2 Technologies",
     description:
-      "Explore Q2 Technologies services, including website development, web and mobile apps, ERP and CRM, digital marketing, content creation, and AI automation.",
+      "Explore website development, web and mobile apps, ERP and CRM, digital marketing, AI automation, and RAG bot development from Q2 Technologies in Mohali.",
     keywords: [
       "website development services",
       "web app development",
@@ -53,6 +60,9 @@ const metadataByPath = {
       "digital marketing",
       "content creation",
       "AI automation",
+      "RAG bot development",
+      "web development in Mohali",
+      "web development in Chandigarh",
     ],
   },
   "/projects": {
@@ -68,10 +78,17 @@ const metadataByPath = {
     keywords: ["contact Q2 Technologies", "web development Mohali", "digital agency India"],
   },
   "/news-grid": {
-    title: "Insights & News | Q2 Technologies",
+    title: "Technology, AI & Web Development Insights | Q2 Technologies",
     description:
-      "Read Q2 Technologies insights about websites, web applications, software, SEO, and digital marketing.",
-    keywords: ["web development articles", "SEO insights", "digital marketing news"],
+      "Explore practical articles about AI, business technology, and web development in Mohali and Chandigarh, including guides for choosing a development partner.",
+    keywords: [
+      "web development in Mohali",
+      "best development company in Mohali",
+      "best development company in Chandigarh",
+      "AI solutions Chandigarh",
+      "AI solutions Mohali",
+      "technology insights",
+    ],
   },
   "/news-details": {
     title: "Digital Insights | Q2 Technologies",
@@ -105,6 +122,23 @@ const fallbackNotFoundMetadata = {
   canonicalPath: "/404",
 };
 
+function blogArticleMetadata(article, canonicalPath, robots) {
+  return {
+    title: `${article.title} | ${siteName}`,
+    description: article.excerpt,
+    keywords: article.keywords,
+    image: article.image,
+    imageAlt: article.imageAlt,
+    type: "article",
+    canonicalPath,
+    article: {
+      headline: article.title,
+      keywords: article.keywords,
+    },
+    robots,
+  };
+}
+
 function resolvePageMetadata(pathname, search, page) {
   if (page.pageRobots) {
     return {
@@ -129,6 +163,22 @@ function resolvePageMetadata(pathname, search, page) {
       canonicalQuery: { service: service.slug },
       robots: serviceSlug && service.slug !== serviceSlug ? "noindex, follow" : undefined,
     };
+  }
+
+  if (pathname === "/news-details") {
+    const articleSlug = new URLSearchParams(search).get("article");
+    const article = getBlogBySlug(articleSlug) || blogPosts[0];
+    return blogArticleMetadata(
+      article,
+      `/blogs/${article.slug}`,
+      articleSlug && !getBlogBySlug(articleSlug) ? "noindex, follow" : undefined,
+    );
+  }
+
+  const pathSegments = pathname.split("/").filter(Boolean);
+  if (pathSegments.length === 2 && pathSegments[0] === "blogs") {
+    const article = getBlogBySlug(pathSegments[1]);
+    if (article) return blogArticleMetadata(article, pathname);
   }
 
   if (pathname === "/project-details") {
@@ -222,41 +272,57 @@ export function updatePageMetadata(pathname, search, page) {
     structuredData.type = "application/ld+json";
     document.head.appendChild(structuredData);
   }
+  const structuredDataGraph = [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}#organization`,
+      name: siteName,
+      url: siteUrl,
+      email: "work.q2technologies@gmail.com",
+      logo: new URL("/images/q2-logo-orange.webp", window.location.origin).href,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Sector 74, Industrial Area",
+        addressLocality: "Mohali",
+        addressCountry: "IN",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}#website`,
+      name: siteName,
+      url: siteUrl,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${siteUrl}#organization` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${canonicalUrl.href}#webpage`,
+      url: canonicalUrl.href,
+      name: title,
+      description,
+      inLanguage: "en-IN",
+      isPartOf: { "@id": `${siteUrl}#website` },
+      about: { "@id": `${siteUrl}#organization` },
+    },
+  ];
+
+  if (metadata.article) {
+    structuredDataGraph.push({
+      "@type": "BlogPosting",
+      headline: metadata.article.headline,
+      description,
+      image: absoluteImageUrl,
+      keywords: metadata.article.keywords.join(", "),
+      author: { "@id": `${siteUrl}#organization` },
+      publisher: { "@id": `${siteUrl}#organization` },
+      mainEntityOfPage: { "@id": `${canonicalUrl.href}#webpage` },
+      inLanguage: "en-IN",
+    });
+  }
+
   structuredData.textContent = JSON.stringify({
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}#organization`,
-        name: siteName,
-        url: siteUrl,
-        email: "work.q2technologies@gmail.com",
-        logo: new URL("/images/q2-logo-orange.webp", window.location.origin).href,
-        address: {
-          "@type": "PostalAddress",
-          streetAddress: "Sector 74, Industrial Area",
-          addressLocality: "Mohali",
-          addressCountry: "IN",
-        },
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}#website`,
-        name: siteName,
-        url: siteUrl,
-        inLanguage: "en-IN",
-        publisher: { "@id": `${siteUrl}#organization` },
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${canonicalUrl.href}#webpage`,
-        url: canonicalUrl.href,
-        name: title,
-        description,
-        inLanguage: "en-IN",
-        isPartOf: { "@id": `${siteUrl}#website` },
-        about: { "@id": `${siteUrl}#organization` },
-      },
-    ],
+    "@graph": structuredDataGraph,
   });
 }

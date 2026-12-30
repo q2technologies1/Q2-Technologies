@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import './App.css';
 import { cleanPathname, navigateTo } from './navigation.js';
 import { updatePageMetadata } from './seoMetadata.js';
+import { getBlogBySlug } from './blogPosts.js';
 
 const legacyPages = import.meta.glob('./legacy/*.jsx');
 
@@ -15,7 +16,12 @@ function getCurrentRoute() {
 
 function getPageLoader(pathname) {
   const segments = pathname.split('/').filter(Boolean);
-  if (segments.length > 1) return legacyPages['./legacy/page-404.jsx'];
+  if (segments.length > 1) {
+    if (segments.length === 2 && segments[0] === 'blogs' && getBlogBySlug(segments[1])) {
+      return legacyPages['./legacy/news-details.jsx'];
+    }
+    return legacyPages['./legacy/page-404.jsx'];
+  }
 
   const slug = segments[0] || 'index';
   return legacyPages[`./legacy/${slug}.jsx`]

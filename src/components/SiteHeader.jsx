@@ -18,7 +18,7 @@ const companyPages = [
 ];
 
 const serviceMenuGroups = [
-  { title: "AI & Automation", slugs: ["ai-automation"] },
+  { title: "AI & Automation", slugs: ["ai-automation", "rag-bot"] },
   {
     title: "Web & Mobile",
     slugs: ["website-development", "web-application-development", "ecommerce-development"],
