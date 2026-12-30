@@ -183,7 +183,7 @@ export default function PageIndex() {
             {" "}
             <h6 className={"title"}>
               <a href={"/about"}>
-                {"*Transofrm ideas into reality"}
+                {"*Transform ideas into reality"}
               </a>
             </h6>
             {" "}
@@ -227,7 +227,7 @@ export default function PageIndex() {
             {" "}
             <h6 className={"title"}>
               <a href={"/about"}>
-                {"*Transofrm ideas into reality"}
+                {"*Transform ideas into reality"}
               </a>
             </h6>
             {" "}
@@ -242,7 +242,7 @@ export default function PageIndex() {
             {" "}
             <h6 className={"title"}>
               <a href={"/about"}>
-                {"*Transofrm ideas into reality"}
+                {"*Transform ideas into reality"}
               </a>
             </h6>
             {" "}
@@ -286,7 +286,7 @@ export default function PageIndex() {
             {" "}
             <h6 className={"title"}>
               <a href={"/about"}>
-                {"*Transofrm ideas into reality"}
+                {"*Transform ideas into reality"}
               </a>
             </h6>
             {" "}
