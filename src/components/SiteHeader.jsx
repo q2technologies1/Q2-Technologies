@@ -249,7 +249,7 @@ export default function SiteHeader() {
             {" "}
             <div className={"search-btn"}>
               {" "}
-              <a href={"#"} className={"search"}>
+              <a href={"#"} className={"search"} aria-label={"Open search"}>
                 <i className={"flaticon-search-3"}></i>
               </a>
               {" "}

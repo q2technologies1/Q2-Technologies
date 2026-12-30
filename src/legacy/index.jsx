@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
 import IndustriesSection from "../components/IndustriesSection.jsx";
@@ -53,6 +54,27 @@ export const pageScripts = [
 export default function PageIndex() {
   const { handleSubmit, status, isSubmitting } = useContactForm();
 
+  useEffect(() => {
+    const pageContent = document.querySelector(".page-wrapper");
+    if (!pageContent) return undefined;
+
+    const updateSlideInertness = () => {
+      pageContent.querySelectorAll(".slick-slide").forEach((slide) => {
+        slide.inert = slide.getAttribute("aria-hidden") === "true";
+      });
+    };
+    const observer = new MutationObserver(updateSlideInertness);
+    observer.observe(pageContent, {
+      attributes: true,
+      attributeFilter: ["aria-hidden"],
+      childList: true,
+      subtree: true,
+    });
+    updateSlideInertness();
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       {" "}
@@ -61,6 +83,7 @@ export default function PageIndex() {
   {" "}
   {" "}
   <SiteHeader />
+  <main>
   {" "}
   {" "}
   {" "}
@@ -181,55 +204,55 @@ export default function PageIndex() {
           {" "}
           <div className={"content-box"}>
             {" "}
-            <h6 className={"title"}>
+            <p className={"title"}>
               <a href={"/about"}>
                 {"*Transform ideas into reality"}
               </a>
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
           {" "}
           <div className={"content-box"}>
             {" "}
-            <h6 className={"title"}>
+            <p className={"title"}>
               <a href={"/about"}>
                 {"*INSPIRED WITH CREATIVITY "}
               </a>
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
           {" "}
           <div className={"content-box"}>
             {" "}
-            <h6 className={"title"}>
+            <p className={"title"}>
               <a href={"/about"}>
                 {"*Design & development craft"}
               </a>
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
           {" "}
           <div className={"content-box"}>
             {" "}
-            <h6 className={"title"}>
+            <p className={"title"}>
               <a href={"/about"}>
                 {"*unlock the potential"}
               </a>
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
           {" "}
           <div className={"content-box"}>
             {" "}
-            <h6 className={"title"}>
+            <p className={"title"}>
               <a href={"/about"}>
                 {"*Transform ideas into reality"}
               </a>
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
@@ -240,55 +263,55 @@ export default function PageIndex() {
           {" "}
           <div className={"content-box"}>
             {" "}
-            <h6 className={"title"}>
+            <p className={"title"}>
               <a href={"/about"}>
                 {"*Transform ideas into reality"}
               </a>
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
           {" "}
           <div className={"content-box"}>
             {" "}
-            <h6 className={"title"}>
+            <p className={"title"}>
               <a href={"/about"}>
                 {"*INSPIRED WITH CREATIVITY "}
               </a>
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
           {" "}
           <div className={"content-box"}>
             {" "}
-            <h6 className={"title"}>
+            <p className={"title"}>
               <a href={"/about"}>
                 {"*Design & development craft"}
               </a>
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
           {" "}
           <div className={"content-box"}>
             {" "}
-            <h6 className={"title"}>
+            <p className={"title"}>
               <a href={"/about"}>
                 {"*unlock the potential"}
               </a>
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
           {" "}
           <div className={"content-box"}>
             {" "}
-            <h6 className={"title"}>
+            <p className={"title"}>
               <a href={"/about"}>
                 {"*Transform ideas into reality"}
               </a>
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
@@ -335,9 +358,9 @@ export default function PageIndex() {
                   </a>
                 </figure>
                 {" "}
-                <h4 className={"title"}>
+                <div className={"title"}>
                   {"10"}
-                </h4>
+                </div>
                 {" "}
                 <span>
                   {"Core services"}
@@ -399,9 +422,9 @@ export default function PageIndex() {
                 {" "}
                 <div className={"content-box"}>
                   {" "}
-                  <h6 className={"title"}>
+                  <p className={"title"}>
                     {"Q2 Technologies team"}
-                  </h6>
+                  </p>
                   {" "}
                   <span>
                     {"Strategy & development"}
@@ -462,11 +485,11 @@ export default function PageIndex() {
             {" "}
             <div className={"content-box"}>
               {" "}
-              <h4 className={"title"}>
+              <h3 className={"title"}>
                 <a href={"/service-details?service=seo-digital-marketing"}>
                   {"Digital Marketing"}
                 </a>
-              </h4>
+              </h3>
               {" "}
               <div className={"text"}>
                 {"Build search visibility and reach relevant audiences with coordinated SEO and paid campaigns."}
@@ -504,11 +527,11 @@ export default function PageIndex() {
             {" "}
             <div className={"content-box"}>
               {" "}
-              <h4 className={"title"}>
+              <h3 className={"title"}>
                 <a href={"/service-details?service=web-application-development"}>
                   {"Web & Mobile Apps"}
                 </a>
-              </h4>
+              </h3>
               {" "}
               <div className={"text"}>
                 {"Build web and mobile apps that streamline workflows and serve your customers."}
@@ -546,11 +569,11 @@ export default function PageIndex() {
             {" "}
             <div className={"content-box"}>
               {" "}
-              <h4 className={"title"}>
+              <h3 className={"title"}>
                 <a href={"/service-details?service=website-development"}>
                   {"Website Development"}
                 </a>
-              </h4>
+              </h3>
               {" "}
               <div className={"text"}>
                 {"Tailored solutions that combine strategy, thoughtful design, reliable technology, and ongoing support."}
@@ -615,7 +638,7 @@ export default function PageIndex() {
                   </div>
                   <div className={"content-box"}>
                     <span>{project.category}</span>
-                    <h4 className={"title"}>{project.name}</h4>
+                    <h3 className={"title"}>{project.name}</h3>
                     <a
                       href={projectDetailsUrl}
                       className={"more"}
@@ -662,9 +685,9 @@ export default function PageIndex() {
               </span>
             </div>
             {" "}
-            <h6 className={"counter-title"}>
+            <p className={"counter-title"}>
               {"Projects Completed"}
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
@@ -685,9 +708,9 @@ export default function PageIndex() {
               </span>
             </div>
             {" "}
-            <h6 className={"counter-title"}>
+            <p className={"counter-title"}>
               {"Satisfied Clients"}
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
@@ -708,9 +731,9 @@ export default function PageIndex() {
               </span>
             </div>
             {" "}
-            <h6 className={"counter-title"}>
+            <p className={"counter-title"}>
               {"Expert Teams"}
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
@@ -731,9 +754,9 @@ export default function PageIndex() {
               </span>
             </div>
             {" "}
-            <h6 className={"counter-title"}>
+            <p className={"counter-title"}>
               {"repeat customers"}
-            </h6>
+            </p>
             {" "}
           </div>
           {" "}
@@ -795,9 +818,9 @@ export default function PageIndex() {
                   {" "}
                   <div className={"skill-header"}>
                     {" "}
-                    <h4 className={"skill-title"}>
+                    <h3 className={"skill-title"}>
                       {"Digital Strategy"}
-                    </h4>
+                    </h3>
                     {" "}
                   </div>
                   {" "}
@@ -836,9 +859,9 @@ export default function PageIndex() {
                   {" "}
                   <div className={"skill-header"}>
                     {" "}
-                    <h4 className={"skill-title"}>
+                    <h3 className={"skill-title"}>
                       {"Ariticial Intelligence"}
-                    </h4>
+                    </h3>
                     {" "}
                   </div>
                   {" "}
@@ -877,9 +900,9 @@ export default function PageIndex() {
                   {" "}
                   <div className={"skill-header"}>
                     {" "}
-                    <h4 className={"skill-title"}>
+                    <h3 className={"skill-title"}>
                       {"Web Development"}
-                    </h4>
+                    </h3>
                     {" "}
                   </div>
                   {" "}
@@ -982,9 +1005,9 @@ export default function PageIndex() {
               {" "}
               <div className={"auther-info"}>
                 {" "}
-                <h4 className={"name"}>
+                <h3 className={"name"}>
                   {"Angilin Mark"}
-                </h4>
+                </h3>
                 {" "}
                 <span>
                   {"Business CEO"}
@@ -1047,9 +1070,9 @@ export default function PageIndex() {
               {" "}
               <div className={"auther-info"}>
                 {" "}
-                <h4 className={"name"}>
+                <h3 className={"name"}>
                   {"Angilin Mark"}
-                </h4>
+                </h3>
                 {" "}
                 <span>
                   {"Business CEO"}
@@ -1112,9 +1135,9 @@ export default function PageIndex() {
               {" "}
               <div className={"auther-info"}>
                 {" "}
-                <h4 className={"name"}>
+                <h3 className={"name"}>
                   {"Angilin Mark"}
-                </h4>
+                </h3>
                 {" "}
                 <span>
                   {"Business CEO"}
@@ -1177,9 +1200,9 @@ export default function PageIndex() {
               {" "}
               <div className={"auther-info"}>
                 {" "}
-                <h4 className={"name"}>
+                <h3 className={"name"}>
                   {"Angilin Mark"}
-                </h4>
+                </h3>
                 {" "}
                 <span>
                   {"Business CEO"}
@@ -1422,7 +1445,10 @@ export default function PageIndex() {
             {" "}
             <div className={"goole-iframe"}>
               {" "}
-              <iframe src={"https://maps.google.com/maps?width=100%25&height=600&hl=en&q=Sector%2074%2C%20Industrial%20Area%2C%20Mohali%2C%20India&t=&z=14&ie=UTF8&iwloc=B&output=embed"}>
+              <iframe
+                title={"Map showing Q2 Technologies in Sector 74, Mohali"}
+                src={"https://maps.google.com/maps?width=100%25&height=600&hl=en&q=Sector%2074%2C%20Industrial%20Area%2C%20Mohali%2C%20India&t=&z=14&ie=UTF8&iwloc=B&output=embed"}
+              >
                 {" "}
               </iframe>
               {" "}
@@ -1471,9 +1497,9 @@ export default function PageIndex() {
                 {" "}
                 <div className={"date"}>
                   {" "}
-                  <h4 className={"title"}>
+                  <span className={"title"}>
                     {"10"}
-                  </h4>
+                  </span>
                   {" "}
                   <span>
                     {"Technology"}
@@ -1499,11 +1525,11 @@ export default function PageIndex() {
                 {" "}
               </ul>
               {" "}
-              <h4 className={"title"}>
+              <h3 className={"title"}>
                 <a href={"/blog/best-development-company-chandigarh"}>
                   {"Best Development Company in Chandigarh: How to Choose the Right Partner"}
                 </a>
-              </h4>
+              </h3>
               {" "}
               <a href={"/blog/best-development-company-chandigarh"} className={"btn"}>
                 <span className={"btn-title"}>
@@ -1535,9 +1561,9 @@ export default function PageIndex() {
                 {" "}
                 <div className={"date"}>
                   {" "}
-                  <h4 className={"title"}>
+                  <span className={"title"}>
                     {"20"}
-                  </h4>
+                  </span>
                   {" "}
                   <span>
                     {"Mohali"}
@@ -1563,11 +1589,11 @@ export default function PageIndex() {
                 {" "}
               </ul>
               {" "}
-              <h4 className={"title"}>
+              <h3 className={"title"}>
                 <a href={"/blog/best-development-company-mohali"}>
                   {"Best Development Company in Mohali: A Guide for Growing Businesses"}
                 </a>
-              </h4>
+              </h3>
               {" "}
               <a href={"/blog/best-development-company-mohali"} className={"btn"}>
                 <span className={"btn-title"}>
@@ -1599,9 +1625,9 @@ export default function PageIndex() {
                 {" "}
                 <div className={"date"}>
                   {" "}
-                  <h4 className={"title"}>
+                  <span className={"title"}>
                     {"30"}
-                  </h4>
+                  </span>
                   {" "}
                   <span>
                     {"Web Development"}
@@ -1627,11 +1653,11 @@ export default function PageIndex() {
                 {" "}
               </ul>
               {" "}
-              <h4 className={"title"}>
+              <h3 className={"title"}>
                 <a href={"/blog/web-development-mohali-business-website"}>
                   {"Web Development in Mohali: What Every Business Website Needs"}
                 </a>
-              </h4>
+              </h3>
               {" "}
               <a href={"/blog/web-development-mohali-business-website"} className={"btn"}>
                 <span className={"btn-title"}>
@@ -1652,6 +1678,7 @@ export default function PageIndex() {
     {" "}
   </section>
   {" "}
+  </main>
   {" "}
   {" "}
   <SiteFooter />

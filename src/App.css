@@ -2,6 +2,26 @@
   min-height: 100vh;
 }
 
+.legacy-page .about-section .exp-box .title,
+.legacy-page .service-block .inner-box .content-box .title,
+.legacy-page .project-section.home-project-showcase .home-project-card .content-box .title,
+.legacy-page .testimonial-block .inner-box .content-box .auther-info .name {
+  font-size: 24px;
+  line-height: 1.35;
+}
+
+.legacy-page .progress-section .skill-item .skill-title {
+  line-height: 1.35;
+}
+
+.legacy-page .news-section-three.home-blog-section .inner-box .content-box .title {
+  font-size: 24px;
+}
+
+.legacy-page .marquee-section .marquee-block .content-box .title {
+  line-height: 1.35;
+}
+
 .legacy-page .blog-list-intro {
   max-width: 760px;
   margin: 18px auto 0;
@@ -913,7 +933,7 @@
 .legacy-page .industries-eyebrow {
   display: inline-block;
   margin-bottom: 12px;
-  color: var(--theme-color1);
+  color: #a34000;
   font-family: var(--title-font2);
   font-size: 14px;
   font-weight: 700;
