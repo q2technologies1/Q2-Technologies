@@ -55,7 +55,7 @@ export default function PagePageAbout() {
   {" "}
   {" "}
   {" "}
-  <section className={"page-title"} style={{ "backgroundImage": "url(images/background/page-title.jpg)" }}>
+  <section className={"page-title"} style={{ "backgroundImage": "url(images/background/page-title.webp)" }}>
     {" "}
     <div className={"auto-container"}>
       {" "}
@@ -102,13 +102,13 @@ export default function PagePageAbout() {
               {" "}
               <figure className={"image overlay-anim"}>
                 <a href={"/about"}>
-                  <img src={"images/resource/about4-1.jpg"} alt={""} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/about4-1.jpg"} alt={""} />
                 </a>
               </figure>
               {" "}
               <figure className={"image-2 overlay-anim"}>
                 <a href={"/about"}>
-                  <img src={"images/resource/about4-2.png"} alt={""} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/about4-2.png"} alt={""} />
                 </a>
               </figure>
               {" "}
@@ -116,7 +116,7 @@ export default function PagePageAbout() {
                 {" "}
                 <figure className={"image"}>
                   <a href={"/about"}>
-                    <img src={"images/resource/icon1-1.png"} alt={""} />
+                    <img loading={"lazy"} decoding={"async"} src={"images/resource/icon1-1.png"} alt={""} />
                   </a>
                 </figure>
                 {" "}
@@ -178,7 +178,7 @@ export default function PagePageAbout() {
                 {" "}
                 <figure className={"image"}>
                   <a href={"/about"}>
-                    <img src={"images/resource/auther4-1.png"} alt={""} />
+                    <img loading={"lazy"} decoding={"async"} src={"images/resource/auther4-1.png"} alt={""} />
                   </a>
                 </figure>
                 {" "}
@@ -234,7 +234,7 @@ export default function PagePageAbout() {
             <div className={"icon-box"}>
               {" "}
               <figure className={"image"}>
-                <img src={"images/resource/service5-1.png"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/service5-1.png"} alt={""} />
               </figure>
               {" "}
               <span>
@@ -272,7 +272,7 @@ export default function PagePageAbout() {
             <div className={"icon-box"}>
               {" "}
               <figure className={"image"}>
-                <img src={"images/resource/service5-2.png"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/service5-2.png"} alt={""} />
               </figure>
               {" "}
               <span>
@@ -310,7 +310,7 @@ export default function PagePageAbout() {
             <div className={"icon-box"}>
               {" "}
               <figure className={"image"}>
-                <img src={"images/resource/service5-3.png"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/service5-3.png"} alt={""} />
               </figure>
               {" "}
               <span>
@@ -348,7 +348,7 @@ export default function PagePageAbout() {
             <div className={"icon-box"}>
               {" "}
               <figure className={"image"}>
-                <img src={"images/resource/service5-4.png"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/service5-4.png"} alt={""} />
               </figure>
               {" "}
               <span>
@@ -400,7 +400,7 @@ export default function PagePageAbout() {
         <li className={"client-block-five"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -408,7 +408,7 @@ export default function PagePageAbout() {
         <li className={"client-block-five"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -416,7 +416,7 @@ export default function PagePageAbout() {
         <li className={"client-block-five"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -424,7 +424,7 @@ export default function PagePageAbout() {
         <li className={"client-block-five"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -432,7 +432,7 @@ export default function PagePageAbout() {
         <li className={"client-block-five"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -440,7 +440,7 @@ export default function PagePageAbout() {
         <li className={"client-block-five"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -448,7 +448,7 @@ export default function PagePageAbout() {
         <li className={"client-block-five"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -456,7 +456,7 @@ export default function PagePageAbout() {
         <li className={"client-block-five"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -464,7 +464,7 @@ export default function PagePageAbout() {
         <li className={"client-block-five"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -472,7 +472,7 @@ export default function PagePageAbout() {
         <li className={"client-block-five"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>

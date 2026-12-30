@@ -51,7 +51,7 @@ export default function PagePageProjectDetails() {
         <SiteHeader />
         <section
           className={"page-title"}
-          style={{ backgroundImage: "url(images/background/page-title.jpg)" }}
+          style={{ backgroundImage: "url(images/background/page-title.webp)" }}
         >
           <div className={"auto-container"}>
             <div className={"title-outer text-center"}>
@@ -69,7 +69,7 @@ export default function PagePageProjectDetails() {
           <div className={"container"}>
             <div className={"project-details__top"}>
               <div className={"project-details__img"}>
-                <img src={project.image} alt={project.imageAlt} />
+                <img loading={"lazy"} decoding={"async"} src={project.image} alt={project.imageAlt} />
               </div>
             </div>
 
@@ -146,7 +146,7 @@ export default function PagePageProjectDetails() {
                     <div className={"inner-box"}>
                       <div className={"image-box"}>
                         <figure className={"image overlay-anim"}>
-                          <img src={relatedProject.image} alt={relatedProject.imageAlt} />
+                          <img loading={"lazy"} decoding={"async"} src={relatedProject.image} alt={relatedProject.imageAlt} />
                         </figure>
                       </div>
                       <div className={"content-box"}>

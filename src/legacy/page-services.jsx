@@ -48,7 +48,7 @@ export default function PagePageServices() {
   {" "}
   {" "}
   {" "}
-  <section className={"page-title services-page-title"} style={{ "backgroundImage": "url(images/background/page-title.jpg)" }}>
+  <section className={"page-title services-page-title"} style={{ "backgroundImage": "url(images/background/page-title.webp)" }}>
     {" "}
     <div className={"auto-container"}>
       {" "}
@@ -93,7 +93,7 @@ export default function PagePageServices() {
             <div className={"inner-box"}>
               <div className={"icon-box"}>
                 <figure className={"image"}>
-                  <img src={`images/resource/service5-${(index % 4) + 1}.png`} alt={service.title} />
+                  <img loading={"lazy"} decoding={"async"} src={`images/resource/service5-${(index % 4) + 1}.png`} alt={service.title} />
                 </figure>
                 <span>{String(index + 1).padStart(2, "0")}</span>
               </div>

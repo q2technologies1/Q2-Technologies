@@ -50,7 +50,7 @@ export default function PageNewsDetails() {
       <div className={"preloader"}></div>
       <div className={"page-wrapper"}>
         <SiteHeader />
-        <section className={"page-title"} style={{ backgroundImage: "url(images/background/page-title.jpg)" }}>
+        <section className={"page-title"} style={{ backgroundImage: "url(images/background/page-title.webp)" }}>
           <div className={"auto-container"}>
             <div className={"title-outer text-center"}>
               <ul className={"page-breadcrumb"}>
@@ -68,7 +68,7 @@ export default function PageNewsDetails() {
               <div className={"col-xl-8 col-lg-7"}>
                 <article className={"blog-details__left"}>
                   <div className={"blog-details__img"}>
-                    <img src={post.image} alt={post.imageAlt} />
+                    <img loading={"lazy"} decoding={"async"} src={post.image} alt={post.imageAlt} />
                     <div className={"blog-details__date"}>
                       <span className={"day"}>{"Q2"}</span>
                       <span className={"month"}>{"Guide"}</span>
@@ -137,7 +137,7 @@ export default function PageNewsDetails() {
                       {relatedPosts.map((relatedPost) => (
                         <li key={relatedPost.slug}>
                           <div className={"sidebar__post-image"}>
-                            <img src={relatedPost.image} alt={relatedPost.imageAlt} />
+                            <img loading={"lazy"} decoding={"async"} src={relatedPost.image} alt={relatedPost.imageAlt} />
                           </div>
                           <div className={"sidebar__post-content"}>
                             <h3>

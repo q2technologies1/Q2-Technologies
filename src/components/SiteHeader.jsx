@@ -166,8 +166,10 @@ export default function SiteHeader() {
             <ul>
               {" "}
               <li>
-                <i className={"fa fa-envelope"}></i>
-                {"work.q2technologies@gmail.com"}
+                <a href={"mailto:work.q2technologies@gmail.com"}>
+                  <i className={"fa fa-envelope"}></i>
+                  {"work.q2technologies@gmail.com"}
+                </a>
               </li>
               {" "}
               <li>

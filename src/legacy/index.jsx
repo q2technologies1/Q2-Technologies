@@ -70,7 +70,7 @@ export default function PageIndex() {
       {" "}
       <div className={"banner-slide"}>
         {" "}
-        <img src={"images/banner/banner-1.jpg"} alt={""} />
+        <img loading={"eager"} fetchPriority={"high"} decoding={"async"} src={"images/banner/banner-1.webp"} alt={""} />
         {" "}
         <div className={"outer-box"}>
           {" "}
@@ -102,7 +102,7 @@ export default function PageIndex() {
       {" "}
       <div className={"banner-slide"}>
         {" "}
-        <img src={"images/banner/banner-1.jpg"} alt={""} />
+        <img loading={"lazy"} decoding={"async"} src={"images/banner/banner-1.webp"} alt={""} />
         {" "}
         <div className={"outer-box"}>
           {" "}
@@ -134,7 +134,7 @@ export default function PageIndex() {
       {" "}
       <div className={"banner-slide"}>
         {" "}
-        <img src={"images/banner/banner-1.jpg"} alt={""} />
+        <img loading={"lazy"} decoding={"async"} src={"images/banner/banner-1.webp"} alt={""} />
         {" "}
         <div className={"outer-box"}>
           {" "}
@@ -317,13 +317,13 @@ export default function PageIndex() {
               {" "}
               <figure className={"image overlay-anim"}>
                 <a href={"/about"}>
-                  <img src={"images/resource/about4-1.jpg"} alt={""} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/about4-1.jpg"} alt={""} />
                 </a>
               </figure>
               {" "}
               <figure className={"image-2 overlay-anim"}>
                 <a href={"/about"}>
-                  <img src={"images/resource/about4-2.png"} alt={""} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/about4-2.png"} alt={""} />
                 </a>
               </figure>
               {" "}
@@ -331,7 +331,7 @@ export default function PageIndex() {
                 {" "}
                 <figure className={"image"}>
                   <a href={"/about"}>
-                    <img src={"images/resource/icon1-1.png"} alt={""} />
+                    <img loading={"lazy"} decoding={"async"} src={"images/resource/icon1-1.png"} alt={""} />
                   </a>
                 </figure>
                 {" "}
@@ -393,7 +393,7 @@ export default function PageIndex() {
                 {" "}
                 <figure className={"image"}>
                   <a href={"/about"}>
-                    <img src={"images/resource/auther4-1.png"} alt={""} />
+                    <img loading={"lazy"} decoding={"async"} src={"images/resource/auther4-1.png"} alt={""} />
                   </a>
                 </figure>
                 {" "}
@@ -449,12 +449,12 @@ export default function PageIndex() {
             <div className={"image-box"}>
               {" "}
               <figure className={"image overlay-anim"}>
-                <img src={"images/resource/servicev1-1.jpg"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/servicev1-1.jpg"} alt={""} />
               </figure>
               {" "}
               <div className={"icon-box"}>
                 {" "}
-                <img src={"images/resource/roller.png"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/roller.png"} alt={""} />
                 {" "}
               </div>
               {" "}
@@ -491,12 +491,12 @@ export default function PageIndex() {
             <div className={"image-box"}>
               {" "}
               <figure className={"image overlay-anim"}>
-                <img src={"images/resource/servicev1-2.jpg"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/servicev1-2.jpg"} alt={""} />
               </figure>
               {" "}
               <div className={"icon-box"}>
                 {" "}
-                <img src={"images/resource/roller-2.png"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/roller-2.png"} alt={""} />
                 {" "}
               </div>
               {" "}
@@ -533,12 +533,12 @@ export default function PageIndex() {
             <div className={"image-box"}>
               {" "}
               <figure className={"image overlay-anim"}>
-                <img src={"images/resource/servicev1-3.jpg"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/servicev1-3.jpg"} alt={""} />
               </figure>
               {" "}
               <div className={"icon-box"}>
                 {" "}
-                <img src={"images/resource/roller-3.png"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/roller-3.png"} alt={""} />
                 {" "}
               </div>
               {" "}
@@ -610,7 +610,7 @@ export default function PageIndex() {
                 <div className={"inner-box"}>
                   <div className={"image-box"}>
                     <figure className={"image overlay-anim"}>
-                      <img src={project.image} alt={project.imageAlt} />
+                      <img loading={"lazy"} decoding={"async"} src={project.image} alt={project.imageAlt} />
                     </figure>
                   </div>
                   <div className={"content-box"}>
@@ -761,7 +761,7 @@ export default function PageIndex() {
             <div className={"image-box"}>
               {" "}
               <figure className={"image overlay-anim"}>
-                <img src={"images/resource/progress1-1.jpg"} alt={""} />
+                <img loading={"lazy"} decoding={"async"} src={"images/resource/progress1-1.jpg"} alt={""} />
               </figure>
               {" "}
             </div>
@@ -947,7 +947,7 @@ export default function PageIndex() {
           <div className={"inner-box"}>
             {" "}
             <figure className={"image"}>
-              <img src={"images/resource/testiv1-1.png"} alt={""} />
+              <img loading={"lazy"} decoding={"async"} src={"images/resource/testiv1-1.png"} alt={""} />
             </figure>
             {" "}
             <div className={"content-box"}>
@@ -995,7 +995,7 @@ export default function PageIndex() {
               <div className={"icon-box"}>
                 {" "}
                 <figure className={"image-2"}>
-                  <img src={"images/resource/testi-icon.png"} alt={""} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/testi-icon.png"} alt={""} />
                 </figure>
                 {" "}
               </div>
@@ -1012,7 +1012,7 @@ export default function PageIndex() {
           <div className={"inner-box"}>
             {" "}
             <figure className={"image"}>
-              <img src={"images/resource/testiv1-2.png"} alt={""} />
+              <img loading={"lazy"} decoding={"async"} src={"images/resource/testiv1-2.png"} alt={""} />
             </figure>
             {" "}
             <div className={"content-box"}>
@@ -1060,7 +1060,7 @@ export default function PageIndex() {
               <div className={"icon-box"}>
                 {" "}
                 <figure className={"image-2"}>
-                  <img src={"images/resource/testi-icon.png"} alt={""} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/testi-icon.png"} alt={""} />
                 </figure>
                 {" "}
               </div>
@@ -1077,7 +1077,7 @@ export default function PageIndex() {
           <div className={"inner-box"}>
             {" "}
             <figure className={"image"}>
-              <img src={"images/resource/testiv1-1.png"} alt={""} />
+              <img loading={"lazy"} decoding={"async"} src={"images/resource/testiv1-1.png"} alt={""} />
             </figure>
             {" "}
             <div className={"content-box"}>
@@ -1125,7 +1125,7 @@ export default function PageIndex() {
               <div className={"icon-box"}>
                 {" "}
                 <figure className={"image-2"}>
-                  <img src={"images/resource/testi-icon.png"} alt={""} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/testi-icon.png"} alt={""} />
                 </figure>
                 {" "}
               </div>
@@ -1142,7 +1142,7 @@ export default function PageIndex() {
           <div className={"inner-box"}>
             {" "}
             <figure className={"image"}>
-              <img src={"images/resource/testiv1-2.png"} alt={""} />
+              <img loading={"lazy"} decoding={"async"} src={"images/resource/testiv1-2.png"} alt={""} />
             </figure>
             {" "}
             <div className={"content-box"}>
@@ -1190,7 +1190,7 @@ export default function PageIndex() {
               <div className={"icon-box"}>
                 {" "}
                 <figure className={"image-2"}>
-                  <img src={"images/resource/testi-icon.png"} alt={""} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/testi-icon.png"} alt={""} />
                 </figure>
                 {" "}
               </div>
@@ -1219,7 +1219,7 @@ export default function PageIndex() {
         <li className={"client-block-two"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -1227,7 +1227,7 @@ export default function PageIndex() {
         <li className={"client-block-two"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -1235,7 +1235,7 @@ export default function PageIndex() {
         <li className={"client-block-two"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -1243,7 +1243,7 @@ export default function PageIndex() {
         <li className={"client-block-two"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -1251,7 +1251,7 @@ export default function PageIndex() {
         <li className={"client-block-two"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -1259,7 +1259,7 @@ export default function PageIndex() {
         <li className={"client-block-two"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -1267,7 +1267,7 @@ export default function PageIndex() {
         <li className={"client-block-two"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -1275,7 +1275,7 @@ export default function PageIndex() {
         <li className={"client-block-two"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -1283,7 +1283,7 @@ export default function PageIndex() {
         <li className={"client-block-two"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -1291,7 +1291,7 @@ export default function PageIndex() {
         <li className={"client-block-two"}>
           {" "}
           <a href={"#"}>
-            <img src={"images/clients/1-1.png"} alt={""} />
+            <img loading={"lazy"} decoding={"async"} src={"images/clients/1-1.png"} alt={""} />
           </a>
           {" "}
         </li>
@@ -1463,7 +1463,7 @@ export default function PageIndex() {
               {" "}
               <figure className={"image overlay-anim"}>
                 <a href={"/blog/best-development-company-chandigarh"}>
-                  <img src={"images/resource/news2-1.jpg"} alt={"Business team discussing a digital development project"} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/news2-1.jpg"} alt={"Business team discussing a digital development project"} />
                 </a>
               </figure>
               {" "}
@@ -1527,7 +1527,7 @@ export default function PageIndex() {
               {" "}
               <figure className={"image overlay-anim"}>
                 <a href={"/blog/best-development-company-mohali"}>
-                  <img src={"images/resource/news2-2.jpg"} alt={"Professionals reviewing a business technology project"} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/news2-2.jpg"} alt={"Professionals reviewing a business technology project"} />
                 </a>
               </figure>
               {" "}
@@ -1591,7 +1591,7 @@ export default function PageIndex() {
               {" "}
               <figure className={"image overlay-anim"}>
                 <a href={"/blog/web-development-mohali-business-website"}>
-                  <img src={"images/resource/news2-3.jpg"} alt={"Laptop displaying a modern business website"} />
+                  <img loading={"lazy"} decoding={"async"} src={"images/resource/news2-3.jpg"} alt={"Laptop displaying a modern business website"} />
                 </a>
               </figure>
               {" "}

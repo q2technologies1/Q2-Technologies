@@ -34,7 +34,7 @@ export default function PageNewsGrid() {
       <div className={"preloader"}></div>
       <div className={"page-wrapper"}>
         <SiteHeader />
-        <section className={"page-title"} style={{ backgroundImage: "url(images/background/page-title.jpg)" }}>
+        <section className={"page-title"} style={{ backgroundImage: "url(images/background/page-title.webp)" }}>
           <div className={"auto-container"}>
             <div className={"title-outer text-center"}>
               <ul className={"page-breadcrumb"}>
@@ -58,7 +58,7 @@ export default function PageNewsGrid() {
                     <div className={"image-box"}>
                       <figure className={"image overlay-anim"}>
                         <a href={getBlogHref(post.slug)}>
-                          <img src={post.image} alt={post.imageAlt} />
+                          <img loading={"lazy"} decoding={"async"} src={post.image} alt={post.imageAlt} />
                         </a>
                       </figure>
                       <div className={"outer-box"}>

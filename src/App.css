@@ -1392,6 +1392,17 @@
   min-height: 52px;
 }
 
+.career-form-field input[type="file"].form-control {
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding: 18px 20px 6px;
+}
+
+.career-form-field input[type="file"]::file-selector-button {
+  margin: 0 14px 0 0;
+}
+
 .career-form-field textarea.form-control {
   min-height: 150px;
 }
@@ -1404,6 +1415,10 @@
 
 .career-application-form .alert {
   margin: 20px 0 0;
+}
+
+.legacy-page .header-style-three .header-top .inner-box .top-left ul li a {
+  color: #fff;
 }
 
 @media (max-width: 767.98px) {

@@ -48,7 +48,7 @@ export default function CareersPage() {
       <main>
         <section
           className={"page-title careers-page-title"}
-          style={{ backgroundImage: "url(images/background/page-title.jpg)" }}
+          style={{ backgroundImage: "url(images/background/page-title.webp)" }}
         >
           <div className={"auto-container"}>
             <div className={"title-outer text-center"}>

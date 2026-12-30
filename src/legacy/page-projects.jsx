@@ -44,7 +44,7 @@ export default function PagePageProjects() {
         <SiteHeader />
         <section
           className={"page-title"}
-          style={{ backgroundImage: "url(images/background/page-title.jpg)" }}
+          style={{ backgroundImage: "url(images/background/page-title.webp)" }}
         >
           <div className={"auto-container"}>
             <div className={"title-outer text-center"}>
@@ -75,7 +75,7 @@ export default function PagePageProjects() {
                       href={`/project-details?project=${project.id}`}
                       aria-label={`View ${project.name} project details`}
                     >
-                      <img src={project.image} alt={project.imageAlt} />
+                      <img loading={"lazy"} decoding={"async"} src={project.image} alt={project.imageAlt} />
                     </a>
                     <div className={"portfolio-project-content"}>
                       <span className={"portfolio-project-category"}>{project.category}</span>

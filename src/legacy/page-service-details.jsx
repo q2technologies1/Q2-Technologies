@@ -51,7 +51,7 @@ export default function PagePageServiceDetails() {
   {" "}
   {" "}
   {" "}
-  <section className={"page-title"} style={{ "backgroundImage": "url(/images/background/page-title.jpg)" }}>
+  <section className={"page-title"} style={{ "backgroundImage": "url(/images/background/page-title.webp)" }}>
     {" "}
     <div className={"auto-container"}>
       {" "}
@@ -162,7 +162,7 @@ export default function PagePageServiceDetails() {
           {" "}
           <div className={"services-details__content"}>
             {" "}
-            <img src={"/images/resource/service-details.jpg"} alt={selectedService.title} />
+            <img loading={"lazy"} decoding={"async"} src={"/images/resource/service-details.jpg"} alt={selectedService.title} />
             {" "}
             <h3 className={"mt-4"}>
               {`${selectedService.title} Overview`}
@@ -200,7 +200,7 @@ export default function PagePageServiceDetails() {
                   {" "}
                   {selectedService.highlights.map((highlight, index) => (
                     <div className={"col-lg-6 col-md-6 col-sm-12 column"} key={highlight.title}>
-                      <img
+                      <img loading={"lazy"} decoding={"async"}
                         className={"mb-3"}
                         src={`/images/resource/servicev1-${(index % 3) + 1}.jpg`}
                         alt={highlight.title}

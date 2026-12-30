@@ -3,7 +3,7 @@ import { getServiceBySlug } from "./services.js";
 import { blogPosts, getBlogBySlug } from "./blogPosts.js";
 
 const siteName = "Q2 Technologies";
-const defaultImage = "/images/banner/banner-1.jpg";
+const defaultImage = "/images/banner/banner-1.webp";
 const defaultImageAlt = "A team collaborating around a laptop";
 const defaultKeywords = [
   "website development",

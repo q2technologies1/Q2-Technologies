@@ -58,7 +58,7 @@ export default function PagePage404() {
             {" "}
             <div className={"error-page__title-box"}>
               {" "}
-              <img src={"images/resource/404.jpg"} alt={""} />
+              <img loading={"lazy"} decoding={"async"} src={"images/resource/404.jpg"} alt={""} />
               {" "}
               <h3 className={"error-page__sub-title"}>
                 {"Page not found!"}
