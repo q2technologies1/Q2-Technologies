@@ -1,5 +1,6 @@
 import SiteHeader from "../components/SiteHeader.jsx";
 import SiteFooter from "../components/SiteFooter.jsx";
+import { useCareerForm } from "../careerForm.js";
 
 export const pageTitle = "Careers at Q2 Technologies | Join Our Team";
 export const pageDirection = "ltr";
@@ -39,6 +40,8 @@ const values = [
 ];
 
 export default function CareersPage() {
+  const { handleSubmit, status, isSubmitting } = useCareerForm();
+
   return (
     <div className={"page-wrapper"}>
       <SiteHeader />
@@ -72,9 +75,9 @@ export default function CareersPage() {
                 </p>
                 <a
                   className={"theme-btn"}
-                  href={"mailto:work.q2technologies@gmail.com?subject=Career%20opportunity%20at%20Q2%20Technologies"}
+                  href={"#career-application"}
                 >
-                  {"Introduce yourself"}
+                  {"Apply now"}
                 </a>
               </div>
               <div className={"careers-highlight-panel"}>
@@ -112,22 +115,112 @@ export default function CareersPage() {
           </div>
         </section>
 
-        <section className={"careers-contact-section"}>
+        <section className={"careers-application-section"} id={"career-application"}>
           <div className={"auto-container"}>
             <div className={"sec-title-two text-center"}>
               <span className={"sub-title"}>Start a conversation</span>
-              <h2>Interested in working with us?</h2>
+              <h2>Apply to join our team</h2>
               <div className={"text"}>
-                Tell us about yourself, your experience, and the kind of work
-                you would love to do. We welcome thoughtful introductions.
+                Share your details, the position you are interested in, and your CV.
               </div>
             </div>
-            <a
-              className={"theme-btn"}
-              href={"mailto:work.q2technologies@gmail.com?subject=Career%20opportunity%20at%20Q2%20Technologies"}
+            <form
+              className={"career-application-form"}
+              onSubmit={handleSubmit}
+              encType={"multipart/form-data"}
             >
-              {"Email our team"}
-            </a>
+              <div className={"row"}>
+                <div className={"col-md-6 career-form-field"}>
+                  <label htmlFor={"career-name"}>{"Name"}</label>
+                  <input
+                    id={"career-name"}
+                    className={"form-control"}
+                    name={"name"}
+                    type={"text"}
+                    autoComplete={"name"}
+                    maxLength={100}
+                    required={true}
+                  />
+                </div>
+                <div className={"col-md-6 career-form-field"}>
+                  <label htmlFor={"career-email"}>{"Email"}</label>
+                  <input
+                    id={"career-email"}
+                    className={"form-control"}
+                    name={"email"}
+                    type={"email"}
+                    autoComplete={"email"}
+                    maxLength={254}
+                    required={true}
+                  />
+                </div>
+                <div className={"col-md-6 career-form-field"}>
+                  <label htmlFor={"career-phone"}>{"Phone"}</label>
+                  <input
+                    id={"career-phone"}
+                    className={"form-control"}
+                    name={"phone"}
+                    type={"tel"}
+                    autoComplete={"tel"}
+                    maxLength={40}
+                    required={true}
+                  />
+                </div>
+                <div className={"col-md-6 career-form-field"}>
+                  <label htmlFor={"career-position"}>{"Position applied for"}</label>
+                  <input
+                    id={"career-position"}
+                    className={"form-control"}
+                    name={"position"}
+                    type={"text"}
+                    maxLength={120}
+                    required={true}
+                  />
+                </div>
+                <div className={"col-12 career-form-field"}>
+                  <label htmlFor={"career-cv"}>{"Upload CV"}</label>
+                  <input
+                    id={"career-cv"}
+                    className={"form-control"}
+                    name={"cv"}
+                    type={"file"}
+                    accept={".pdf,.doc,.docx"}
+                    aria-describedby={"career-cv-help"}
+                    required={true}
+                  />
+                  <small className={"career-form-help"} id={"career-cv-help"}>
+                    {"PDF, DOC, or DOCX. Maximum file size: 8 MB."}
+                  </small>
+                </div>
+                <div className={"col-12 career-form-field"}>
+                  <label htmlFor={"career-message"}>{"Description or message (optional)"}</label>
+                  <textarea
+                    id={"career-message"}
+                    className={"form-control"}
+                    name={"message"}
+                    rows={6}
+                    maxLength={5000}
+                  ></textarea>
+                </div>
+              </div>
+              <button
+                className={"theme-btn btn-style-one"}
+                type={"submit"}
+                disabled={isSubmitting}
+              >
+                <span className={"btn-title"}>
+                  {isSubmitting ? "Submitting..." : "Submit application"}
+                </span>
+              </button>
+              {status && (
+                <div
+                  className={`alert ${status.type === "success" ? "alert-success" : "alert-danger"}`}
+                  role={status.type === "success" ? "status" : "alert"}
+                >
+                  {status.message}
+                </div>
+              )}
+            </form>
           </div>
         </section>
       </main>

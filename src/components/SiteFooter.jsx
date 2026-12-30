@@ -47,7 +47,7 @@ export default function SiteFooter() {
                     <li><a href={"/about"}>{"About"}</a></li>
                     <li><a href={"/careers"}>{"Careers"}</a></li>
                     <li><a href={"/projects"}>{"Case stories"}</a></li>
-                    <li><a href={"/news-grid"}>{"Latest news"}</a></li>
+                    <li><a href={"/blogs"}>{"Latest news"}</a></li>
                     <li><a href={"/contact"}>{"Contact"}</a></li>
                   </ul>
                 </div>

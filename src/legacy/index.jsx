@@ -1462,7 +1462,7 @@ export default function PageIndex() {
             <div className={"image-box"}>
               {" "}
               <figure className={"image overlay-anim"}>
-                <a href={"/blogs/best-development-company-chandigarh"}>
+                <a href={"/blog/best-development-company-chandigarh"}>
                   <img src={"images/resource/news2-1.jpg"} alt={"Business team discussing a digital development project"} />
                 </a>
               </figure>
@@ -1500,12 +1500,12 @@ export default function PageIndex() {
               </ul>
               {" "}
               <h4 className={"title"}>
-                <a href={"/blogs/best-development-company-chandigarh"}>
+                <a href={"/blog/best-development-company-chandigarh"}>
                   {"Best Development Company in Chandigarh: How to Choose the Right Partner"}
                 </a>
               </h4>
               {" "}
-              <a href={"/blogs/best-development-company-chandigarh"} className={"btn"}>
+              <a href={"/blog/best-development-company-chandigarh"} className={"btn"}>
                 <span className={"btn-title"}>
                   {"Read More "}
                   <i className={"fa fa-arrow-right-long"}></i>
@@ -1526,7 +1526,7 @@ export default function PageIndex() {
             <div className={"image-box"}>
               {" "}
               <figure className={"image overlay-anim"}>
-                <a href={"/blogs/best-development-company-mohali"}>
+                <a href={"/blog/best-development-company-mohali"}>
                   <img src={"images/resource/news2-2.jpg"} alt={"Professionals reviewing a business technology project"} />
                 </a>
               </figure>
@@ -1564,12 +1564,12 @@ export default function PageIndex() {
               </ul>
               {" "}
               <h4 className={"title"}>
-                <a href={"/blogs/best-development-company-mohali"}>
+                <a href={"/blog/best-development-company-mohali"}>
                   {"Best Development Company in Mohali: A Guide for Growing Businesses"}
                 </a>
               </h4>
               {" "}
-              <a href={"/blogs/best-development-company-mohali"} className={"btn"}>
+              <a href={"/blog/best-development-company-mohali"} className={"btn"}>
                 <span className={"btn-title"}>
                   {"Read More "}
                   <i className={"fa fa-arrow-right-long"}></i>
@@ -1590,7 +1590,7 @@ export default function PageIndex() {
             <div className={"image-box"}>
               {" "}
               <figure className={"image overlay-anim"}>
-                <a href={"/blogs/web-development-mohali-business-website"}>
+                <a href={"/blog/web-development-mohali-business-website"}>
                   <img src={"images/resource/news2-3.jpg"} alt={"Laptop displaying a modern business website"} />
                 </a>
               </figure>
@@ -1628,12 +1628,12 @@ export default function PageIndex() {
               </ul>
               {" "}
               <h4 className={"title"}>
-                <a href={"/blogs/web-development-mohali-business-website"}>
+                <a href={"/blog/web-development-mohali-business-website"}>
                   {"Web Development in Mohali: What Every Business Website Needs"}
                 </a>
               </h4>
               {" "}
-              <a href={"/blogs/web-development-mohali-business-website"} className={"btn"}>
+              <a href={"/blog/web-development-mohali-business-website"} className={"btn"}>
                 <span className={"btn-title"}>
                   {"Read More "}
                   <i className={"fa fa-arrow-right-long"}></i>

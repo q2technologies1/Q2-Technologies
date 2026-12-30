@@ -10,7 +10,7 @@ const searchablePages = [
   { title: "Projects", href: "/projects", keywords: "portfolio case studies work" },
   { title: "Services", href: "/services", keywords: "solutions what we do" },
   { title: "Contact", href: "/contact", keywords: "contact us email phone location" },
-  { title: "Blogs", href: "/news-grid", keywords: "blog articles news" },
+  { title: "Blogs", href: "/blogs", keywords: "blog articles news" },
   ...blogPosts.map((post) => ({
     title: post.title,
     href: getBlogHref(post.slug),

@@ -1,7 +1,11 @@
 export function cleanPathname(pathname) {
   const cleanedPathname = pathname.replace(/\.html?$/i, '').replace(/\/+$/, '');
   const normalizedPathname = cleanedPathname === '/index' || !cleanedPathname ? '/' : cleanedPathname;
+  if (normalizedPathname === '/news-grid') return '/blogs';
   const segments = normalizedPathname.split('/').filter(Boolean);
+  if (segments.length === 2 && segments[0] === 'blogs') {
+    return `/blog/${segments[1]}`;
+  }
   return segments.length === 1 && segments[0].startsWith('page-')
     ? `/${segments[0].slice('page-'.length)}`
     : normalizedPathname;

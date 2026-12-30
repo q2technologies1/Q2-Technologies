@@ -1353,25 +1353,63 @@
   line-height: 1.7;
 }
 
-.careers-contact-section {
+.careers-application-section {
   padding: 88px 0;
-  text-align: center;
+  background: #f6f6f6;
 }
 
-.careers-contact-section .sec-title-two {
+.careers-application-section .sec-title-two {
   max-width: 740px;
   margin: 0 auto 28px;
 }
 
-.careers-contact-section .sec-title-two .text {
+.careers-application-section .sec-title-two .text {
   max-width: 620px;
   margin: 16px auto 0;
+}
+
+.career-application-form {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 44px);
+  border: 1px solid #e9e9e9;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.career-form-field {
+  margin-bottom: 22px;
+}
+
+.career-form-field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #222;
+  font-weight: 600;
+}
+
+.career-form-field .form-control {
+  min-height: 52px;
+}
+
+.career-form-field textarea.form-control {
+  min-height: 150px;
+}
+
+.career-form-help {
+  display: block;
+  margin-top: 8px;
+  color: #62666d;
+}
+
+.career-application-form .alert {
+  margin: 20px 0 0;
 }
 
 @media (max-width: 767.98px) {
   .careers-intro-section,
   .careers-values-section,
-  .careers-contact-section {
+  .careers-application-section {
     padding-top: 64px;
     padding-bottom: 64px;
   }

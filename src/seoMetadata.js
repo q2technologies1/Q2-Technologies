@@ -77,7 +77,7 @@ const metadataByPath = {
       "Contact Q2 Technologies about website development, software, SEO, or digital marketing. We are based in Mohali, India.",
     keywords: ["contact Q2 Technologies", "web development Mohali", "digital agency India"],
   },
-  "/news-grid": {
+  "/blogs": {
     title: "Technology, AI & Web Development Insights | Q2 Technologies",
     description:
       "Explore practical articles about AI, business technology, and web development in Mohali and Chandigarh, including guides for choosing a development partner.",
@@ -170,13 +170,13 @@ function resolvePageMetadata(pathname, search, page) {
     const article = getBlogBySlug(articleSlug) || blogPosts[0];
     return blogArticleMetadata(
       article,
-      `/blogs/${article.slug}`,
+      `/blog/${article.slug}`,
       articleSlug && !getBlogBySlug(articleSlug) ? "noindex, follow" : undefined,
     );
   }
 
   const pathSegments = pathname.split("/").filter(Boolean);
-  if (pathSegments.length === 2 && pathSegments[0] === "blogs") {
+  if (pathSegments.length === 2 && pathSegments[0] === "blog") {
     const article = getBlogBySlug(pathSegments[1]);
     if (article) return blogArticleMetadata(article, pathname);
   }

@@ -9,7 +9,7 @@ const navigationLinks = [
   { href: "/about", label: "Company" },
   { href: "/projects", label: "Projects" },
   { href: "/services", label: "Services" },
-  { href: "/news-grid", label: "Blogs" },
+  { href: "/blogs", label: "Blogs" },
 ];
 
 const companyPages = [

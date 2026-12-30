@@ -36,7 +36,7 @@ export const pageScripts = [
 
 export default function PageNewsDetails() {
   const pathSegments = window.location.pathname.split("/").filter(Boolean);
-  const articleSlug = pathSegments[0] === "blogs"
+  const articleSlug = pathSegments[0] === "blog"
     ? pathSegments[1]
     : new URLSearchParams(window.location.search).get("article");
   const post = getBlogBySlug(articleSlug) || blogPosts[0];
@@ -55,7 +55,7 @@ export default function PageNewsDetails() {
             <div className={"title-outer text-center"}>
               <ul className={"page-breadcrumb"}>
                 <li><a href={"/"}>{"Home"}</a></li>
-                <li><a href={"/news-grid"}>{"Blogs"}</a></li>
+                <li><a href={"/blogs"}>{"Blogs"}</a></li>
                 <li>{post.category}</li>
               </ul>
               <h1 className={"title"}>{post.title}</h1>
@@ -157,7 +157,7 @@ export default function PageNewsDetails() {
                     <ul className={"sidebar__category-list list-unstyled"}>
                       {Array.from(new Set(blogPosts.map((item) => item.category))).map((category) => (
                         <li key={category}>
-                          <a href={"/news-grid"}>
+                          <a href={"/blogs"}>
                             {category}
                             <span className={"icon-right-arrow"}></span>
                           </a>

@@ -17,13 +17,14 @@ function getCurrentRoute() {
 function getPageLoader(pathname) {
   const segments = pathname.split('/').filter(Boolean);
   if (segments.length > 1) {
-    if (segments.length === 2 && segments[0] === 'blogs' && getBlogBySlug(segments[1])) {
+    if (segments.length === 2 && segments[0] === 'blog' && getBlogBySlug(segments[1])) {
       return legacyPages['./legacy/news-details.jsx'];
     }
     return legacyPages['./legacy/page-404.jsx'];
   }
 
   const slug = segments[0] || 'index';
+  if (slug === 'blogs') return legacyPages['./legacy/news-grid.jsx'];
   return legacyPages[`./legacy/${slug}.jsx`]
     ?? legacyPages[`./legacy/page-${slug}.jsx`]
     ?? legacyPages['./legacy/page-404.jsx'];
@@ -104,7 +105,7 @@ export default function App() {
 
       const samePathAndSearch = cleanPathname(url.pathname) === route.pathname
         && url.search === route.search;
-      if (samePathAndSearch && url.hash !== window.location.hash) return;
+      if (samePathAndSearch && url.hash) return;
 
       event.preventDefault();
       navigateTo(url.href);

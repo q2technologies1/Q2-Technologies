@@ -198,5 +198,5 @@ export function getBlogBySlug(slug) {
 }
 
 export function getBlogHref(slug) {
-  return `/blogs/${encodeURIComponent(slug)}`;
+  return `/blog/${encodeURIComponent(slug)}`;
 }
